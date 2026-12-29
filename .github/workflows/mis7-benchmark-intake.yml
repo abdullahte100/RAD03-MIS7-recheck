@@ -17,6 +17,7 @@ jobs:
           mkdir -p evidence
           curl -fL --retry 2 --max-time 180 https://zenodo.org/records/3368306/files/pace2019_track1_vc_exact_all.zip -o pace.zip
           echo '33e9a2b7a064dce16ed1c5d1718a97ba  pace.zip' | md5sum -c
+          echo 'b6eef6c2ce1640309659e9d6fd32be5dc4c0e7812a7ccac8c8d1edda21bb71fe  pace.zip' | sha256sum -c
           sha256sum pace.zip | tee evidence/pace-sha256.txt
           python - <<'PY'
           import zipfile,csv,collections
@@ -26,24 +27,35 @@ jobs:
                   if not name.endswith(('.hgr','.gr')): continue
                   n=m=None
                   edges=set()
+                  loops=set()
+                  raw=duplicates=loop_rows=0
                   for line in z.read(name).decode().splitlines():
                       p=line.split()
                       if not p or p[0]=='c': continue
                       if p[0]=='p':
-                          assert n is None
-                          n,m=map(int,p[-2:])
+                          assert n is None and len(p)==4 and p[1]=='td',(name,p)
+                          n,m=map(int,p[2:])
                       else:
-                          u,v=map(int,p[-2:])
-                          assert n is not None and 1<=u<=n and 1<=v<=n and u!=v
-                          edges.add(tuple(sorted((u,v))))
-                  assert n is not None and len(edges)==m
-                  d=collections.Counter(x for e in edges for x in e)
+                          assert len(p)==2,(name,p)
+                          u,v=map(int,p)
+                          assert n is not None and 1<=u<=n and 1<=v<=n,(name,p)
+                          raw+=1
+                          e=tuple(sorted((u,v)))
+                          duplicates+=e in edges
+                          edges.add(e)
+                          if u==v:
+                              loops.add(u)
+                              loop_rows+=1
+                  assert n is not None and raw==m,(name,n,m,raw)
+                  simple=[(u,v) for u,v in edges if u not in loops and v not in loops]
+                  d=collections.Counter(x for e in simple for x in e)
                   delta=max(d.values(),default=0)
-                  rows.append((name,n,m,delta,delta<=7))
+                  rows.append((name,n,m,raw,duplicates,loop_rows,len(loops),n-len(loops),len(simple),delta,delta<=7,delta<=7 and not loops and not duplicates))
           assert len(rows)==200,len(rows)
           with open('evidence/pace-census.csv','w') as f:
-              w=csv.writer(f);w.writerow(['file','n','m','max_degree','eligible']);w.writerows(rows)
-          print('PACE_COUNT',len(rows),'MIS7_COUNT',sum(r[-1] for r in rows))
+              w=csv.writer(f);w.writerow(['file','n','m','raw','duplicates','loop_rows','forced_out','normalized_n','normalized_m','max_degree','eligible_normalized','eligible_original']);w.writerows(rows)
+          print(open('evidence/pace-census.csv').read())
+          print('PACE_COUNT',len(rows),'MIS7_COUNT',sum(r[-2] for r in rows),'ORIGINAL',sum(r[-1] for r in rows))
           PY
       - name: Preserve census
         if: always()
