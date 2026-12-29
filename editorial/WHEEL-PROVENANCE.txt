@@ -1,0 +1,14 @@
+Published package: cvc5==1.3.1
+Release: https://pypi.org/project/cvc5/1.3.1/
+Platform: CPython 3.12, Linux x86-64
+Published SHA-256: 85a6c5ad50fc8a8ac4c99217311b3f1467006d2c7db6cf144a6ad9cff195c090
+85a6c5ad50fc8a8ac4c99217311b3f1467006d2c7db6cf144a6ad9cff195c090  cvc5-1.3.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Installed package tree and native libraries: 10 wheel files compared byte for byte, all equal.
+Distribution: 1.3.1
+getVersion(): 1.3.1-modified
+Wheel reported the suffix itself; its publisher-specific build cause has not been independently established. No local solver patches.
+Unchanged original queries:
+285dccb67fa6b73c1cffe912c41dbdea5b23c5caea115c04a0b4f4b8f081856e  models/K3.smt2
+adfe29c065dca9edbf9782739bc59a3ee1709e4a2fef646ed8341e6f603b0206  models/K4.smt2
+ae309f78c9c0d364bde81f59358d5227f55e6bcff13b70678b4da76f4bdd75be  models/parity28.smt2
+738455373091cd90569ed65540bfc59aba12ea1447f8286191cebf71096aba4c  models/selector-arithmetic.smt2

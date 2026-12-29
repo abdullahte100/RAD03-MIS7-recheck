@@ -1,0 +1,27 @@
+{
+  "order": 6,
+  "unlabeled_total": 156,
+  "labeled_orbits_total": 32768,
+  "survivors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    14,
+    16,
+    17,
+    31,
+    33,
+    53,
+    63,
+    123,
+    155
+  ],
+  "critical_possible": [
+    53
+  ]
+}

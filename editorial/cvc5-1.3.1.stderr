@@ -1,0 +1,16 @@
+models/K3.smt2:3.2: No set-logic command was given before this point.
+models/K3.smt2:3.2: cvc5 will make all theories available.
+models/K3.smt2:3.2: Consider setting a stricter logic for (likely) better performance.
+models/K3.smt2:3.2: To suppress this warning in the future use (set-logic ALL).
+models/K4.smt2:3.2: No set-logic command was given before this point.
+models/K4.smt2:3.2: cvc5 will make all theories available.
+models/K4.smt2:3.2: Consider setting a stricter logic for (likely) better performance.
+models/K4.smt2:3.2: To suppress this warning in the future use (set-logic ALL).
+models/selector-arithmetic.smt2:3.2: No set-logic command was given before this point.
+models/selector-arithmetic.smt2:3.2: cvc5 will make all theories available.
+models/selector-arithmetic.smt2:3.2: Consider setting a stricter logic for (likely) better performance.
+models/selector-arithmetic.smt2:3.2: To suppress this warning in the future use (set-logic ALL).
+models/parity28.smt2:3.2: No set-logic command was given before this point.
+models/parity28.smt2:3.2: cvc5 will make all theories available.
+models/parity28.smt2:3.2: Consider setting a stricter logic for (likely) better performance.
+models/parity28.smt2:3.2: To suppress this warning in the future use (set-logic ALL).
