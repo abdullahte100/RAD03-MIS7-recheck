@@ -1,0 +1,137 @@
+﻿2026-12-29T08:15:37.9506720Z Current runner version: '2.338.2'
+2026-12-29T08:15:37.9529449Z ##[group]Runner Image Provisioner
+2026-12-29T08:15:37.9530273Z Hosted Compute Agent
+2026-12-29T08:15:37.9530761Z Version: 20261207.648
+2026-12-29T08:15:37.9531294Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T08:15:37.9531948Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T08:15:37.9532530Z Worker ID: {dfa1b6b5-e41d-4e77-8959-2a72b2050342}
+2026-12-29T08:15:37.9533155Z Region: eastus2
+2026-12-29T08:15:37.9533623Z Cloud: Azure
+2026-12-29T08:15:37.9534073Z ##[endgroup]
+2026-12-29T08:15:37.9535207Z ##[group]Operating System
+2026-12-29T08:15:37.9535764Z Ubuntu
+2026-12-29T08:15:37.9536367Z 26.04.1
+2026-12-29T08:15:37.9536952Z LTS
+2026-12-29T08:15:37.9537541Z ##[endgroup]
+2026-12-29T08:15:37.9538422Z ##[group]Runner Image
+2026-12-29T08:15:37.9539078Z Image: ubuntu-26.04
+2026-12-29T08:15:37.9539699Z Version: 20261214.36.1
+2026-12-29T08:15:37.9541159Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T08:15:37.9543034Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T08:15:37.9544156Z ##[endgroup]
+2026-12-29T08:15:37.9545539Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T08:15:37.9547564Z Contents: read
+2026-12-29T08:15:37.9548399Z Metadata: read
+2026-12-29T08:15:37.9549174Z ##[endgroup]
+2026-12-29T08:15:37.9551592Z Secret source: Actions
+2026-12-29T08:15:37.9552819Z Cache mode: write
+2026-12-29T08:15:37.9554162Z Prepare workflow directory
+2026-12-29T08:15:37.9943864Z Prepare all required actions
+2026-12-29T08:15:38.0035107Z Getting action download info
+2026-12-29T08:15:38.2762290Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-29T08:15:38.4729700Z Complete job name: witness
+2026-12-29T08:15:38.5732758Z ##[group]Run actions/checkout@v4
+2026-12-29T08:15:38.5733458Z with:
+2026-12-29T08:15:38.5733877Z   repository: abdullahte100/RAD03-MIS7-recheck
+2026-12-29T08:15:38.5737229Z   token: ***
+2026-12-29T08:15:38.5737594Z   ssh-strict: true
+2026-12-29T08:15:38.5738213Z   ssh-user: git
+2026-12-29T08:15:38.5738638Z   persist-credentials: true
+2026-12-29T08:15:38.5739044Z   clean: true
+2026-12-29T08:15:38.5739415Z   sparse-checkout-cone-mode: true
+2026-12-29T08:15:38.5739849Z   fetch-depth: 1
+2026-12-29T08:15:38.5740207Z   fetch-tags: false
+2026-12-29T08:15:38.5740574Z   show-progress: true
+2026-12-29T08:15:38.5740940Z   lfs: false
+2026-12-29T08:15:38.5741284Z   submodules: false
+2026-12-29T08:15:38.5741654Z   set-safe-directory: true
+2026-12-29T08:15:38.5742063Z   allow-unsafe-pr-checkout: false
+2026-12-29T08:15:38.5742704Z ##[endgroup]
+2026-12-29T08:15:38.6896210Z Syncing repository: abdullahte100/RAD03-MIS7-recheck
+2026-12-29T08:15:38.6903396Z ##[group]Getting Git version info
+2026-12-29T08:15:38.6904656Z Working directory is '/home/runner/work/RAD03-MIS7-recheck/RAD03-MIS7-recheck'
+2026-12-29T08:15:38.6906130Z [command]/usr/bin/git version
+2026-12-29T08:15:38.6906851Z git version 2.56.1
+2026-12-29T08:15:38.6921967Z ##[endgroup]
+2026-12-29T08:15:38.6940061Z Temporarily overriding HOME='/home/runner/work/_temp/0ceddb22-1739-4a97-bff0-63885a00ede9' before making global git config changes
+2026-12-29T08:15:38.6942078Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T08:15:38.6946308Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RAD03-MIS7-recheck/RAD03-MIS7-recheck
+2026-12-29T08:15:38.7019537Z Deleting the contents of '/home/runner/work/RAD03-MIS7-recheck/RAD03-MIS7-recheck'
+2026-12-29T08:15:38.7022090Z ##[group]Initializing the repository
+2026-12-29T08:15:38.7030835Z [command]/usr/bin/git init /home/runner/work/RAD03-MIS7-recheck/RAD03-MIS7-recheck
+2026-12-29T08:15:38.7156096Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T08:15:38.7158530Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T08:15:38.7160166Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T08:15:38.7171391Z hint: call:
+2026-12-29T08:15:38.7172227Z hint:
+2026-12-29T08:15:38.7173083Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T08:15:38.7173968Z hint:
+2026-12-29T08:15:38.7174806Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T08:15:38.7176417Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T08:15:38.7177328Z hint:
+2026-12-29T08:15:38.7177831Z hint: 	git branch -m <name>
+2026-12-29T08:15:38.7178606Z hint:
+2026-12-29T08:15:38.7179389Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T08:15:38.7180732Z Initialized empty Git repository in /home/runner/work/RAD03-MIS7-recheck/RAD03-MIS7-recheck/.git/
+2026-12-29T08:15:38.7183283Z [command]/usr/bin/git remote add origin https://github.com/abdullahte100/RAD03-MIS7-recheck
+2026-12-29T08:15:38.7263014Z ##[endgroup]
+2026-12-29T08:15:38.7264015Z ##[group]Disabling automatic garbage collection
+2026-12-29T08:15:38.7273496Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T08:15:38.7315104Z ##[endgroup]
+2026-12-29T08:15:38.7323545Z ##[group]Setting up auth
+2026-12-29T08:15:38.7325198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T08:15:38.7365219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T08:15:38.7755245Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T08:15:38.7787201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T08:15:38.8036556Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T08:15:38.8071810Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T08:15:38.8323939Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T08:15:38.8363680Z ##[endgroup]
+2026-12-29T08:15:38.8364693Z ##[group]Fetching the repository
+2026-12-29T08:15:38.8373464Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +71bec1b66b459bc81f87d669c0fcf291400c580c:refs/remotes/origin/main
+2026-12-29T08:15:39.1846991Z From https://github.com/abdullahte100/RAD03-MIS7-recheck
+2026-12-29T08:15:39.1848095Z  * [new ref]         71bec1b66b459bc81f87d669c0fcf291400c580c -> origin/main
+2026-12-29T08:15:39.1851254Z ##[endgroup]
+2026-12-29T08:15:39.1851971Z ##[group]Determining the checkout info
+2026-12-29T08:15:39.1853605Z ##[endgroup]
+2026-12-29T08:15:39.1859063Z [command]/usr/bin/git sparse-checkout disable
+2026-12-29T08:15:39.1909655Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-29T08:15:39.1939777Z ##[group]Checking out the ref
+2026-12-29T08:15:39.1944219Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-29T08:15:39.2048593Z Switched to a new branch 'main'
+2026-12-29T08:15:39.2051599Z branch 'main' set up to track 'origin/main'.
+2026-12-29T08:15:39.2058447Z ##[endgroup]
+2026-12-29T08:15:39.2108610Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T08:15:39.2134163Z 71bec1b66b459bc81f87d669c0fcf291400c580c
+2026-12-29T08:15:39.2346023Z ##[group]Run python3 validator/witness_ablation.py
+2026-12-29T08:15:39.2346792Z [36;1mpython3 validator/witness_ablation.py[0m
+2026-12-29T08:15:39.2386224Z shell: /usr/bin/bash -e {0}
+2026-12-29T08:15:39.2386719Z ##[endgroup]
+2026-12-29T08:15:39.2979130Z ROOT 0 7 21 1
+2026-12-29T08:15:39.2979861Z ROOT 4 7 29 11
+2026-12-29T08:15:39.2980805Z {"repeat": 0, "mode": "old", "alpha": 9, "nodes": 366, "eligible_local": 10, "selector_changes": 1, "seconds": 0.0037212350000004335, "rss_kib": 13480}
+2026-12-29T08:15:39.3263721Z {"repeat": 0, "mode": "new", "alpha": 9, "nodes": 401, "eligible_local": 8, "selector_changes": 1, "seconds": 0.0040517569999991565, "rss_kib": 13480}
+2026-12-29T08:15:39.3541674Z {"repeat": 1, "mode": "new", "alpha": 9, "nodes": 401, "eligible_local": 8, "selector_changes": 1, "seconds": 0.003911448000000206, "rss_kib": 13480}
+2026-12-29T08:15:39.3817098Z {"repeat": 1, "mode": "old", "alpha": 9, "nodes": 366, "eligible_local": 10, "selector_changes": 1, "seconds": 0.0037164670000002786, "rss_kib": 13480}
+2026-12-29T08:15:39.4098610Z {"repeat": 2, "mode": "old", "alpha": 9, "nodes": 366, "eligible_local": 10, "selector_changes": 1, "seconds": 0.0037637480000007884, "rss_kib": 13480}
+2026-12-29T08:15:39.4421016Z {"repeat": 2, "mode": "new", "alpha": 9, "nodes": 401, "eligible_local": 8, "selector_changes": 1, "seconds": 0.003950697000000503, "rss_kib": 13480}
+2026-12-29T08:15:39.4703312Z {"repeat": 3, "mode": "new", "alpha": 9, "nodes": 401, "eligible_local": 8, "selector_changes": 1, "seconds": 0.004020771000000423, "rss_kib": 13480}
+2026-12-29T08:15:39.4983254Z {"repeat": 3, "mode": "old", "alpha": 9, "nodes": 366, "eligible_local": 10, "selector_changes": 1, "seconds": 0.0037710290000028124, "rss_kib": 13480}
+2026-12-29T08:15:39.5265059Z {"repeat": 4, "mode": "old", "alpha": 9, "nodes": 366, "eligible_local": 10, "selector_changes": 1, "seconds": 0.003705231000001419, "rss_kib": 13480}
+2026-12-29T08:15:39.5541940Z {"repeat": 4, "mode": "new", "alpha": 9, "nodes": 401, "eligible_local": 8, "selector_changes": 1, "seconds": 0.003948513000000986, "rss_kib": 13480}
+2026-12-29T08:15:39.5749953Z Post job cleanup.
+2026-12-29T08:15:39.6520279Z [command]/usr/bin/git version
+2026-12-29T08:15:39.6559972Z git version 2.56.1
+2026-12-29T08:15:39.6593489Z Temporarily overriding HOME='/home/runner/work/_temp/d3685670-e652-414b-9b5b-9797afc865ce' before making global git config changes
+2026-12-29T08:15:39.6598841Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T08:15:39.6600800Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RAD03-MIS7-recheck/RAD03-MIS7-recheck
+2026-12-29T08:15:39.6641632Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T08:15:39.6681583Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T08:15:39.6987567Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T08:15:39.7016840Z http.https://github.com/.extraheader
+2026-12-29T08:15:39.7029828Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T08:15:39.7074595Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T08:15:39.7352826Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T08:15:39.7402853Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T08:15:39.7811729Z Cleaning up orphan processes
+2026-12-29T08:15:39.8440453Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
