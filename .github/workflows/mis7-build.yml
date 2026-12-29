@@ -1,0 +1,53 @@
+name: MIS7 competitor builds
+on:
+  push:
+    paths: ['.github/workflows/mis7-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        solver: [pace, kamis, dimacs]
+    steps:
+      - name: Import and build
+        run: |
+          set -euxo pipefail
+          mkdir evidence
+          case "${{ matrix.solver }}" in
+            pace)
+              git clone https://github.com/KarlsruheMIS/pace-2019.git src
+              cd src
+              git checkout 5184adaba64b0f499043ec33a02b47891a895a61
+              sudo apt-get update
+              sudo apt-get install -y scons
+              bash compile.sh 2>&1 | tee ../evidence/build.log
+              ;;
+            kamis)
+              git clone https://github.com/KarlsruheMIS/KaMIS.git src
+              cd src
+              git checkout 2e4b3861b8063f05e8520434b97ce59e21ca49e7
+              git submodule update --init --recursive
+              bash compile_withcmake.sh 2>&1 | tee ../evidence/build.log
+              ;;
+            dimacs)
+              git clone https://github.com/darrenstrash/open-mcs.git src
+              cd src
+              sha256sum data.tar.gz | tee ../evidence/data-sha256.txt
+              tar -tzf data.tar.gz | tee ../evidence/data-members.txt
+              tar -xzf data.tar.gz
+              make -j2 2>&1 | tee ../evidence/build.log
+              ;;
+          esac
+          git rev-parse HEAD | tee ../evidence/commit.txt
+          find . -type f -executable | tee ../evidence/executables.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-${{ matrix.solver }}
+          path: evidence/
+          retention-days: 3
