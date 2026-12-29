@@ -1,0 +1,54 @@
+name: MIS7 benchmark intake
+on:
+  push:
+    paths:
+      - '.github/workflows/mis7-benchmark-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download and census PACE
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          curl -fL --retry 2 --max-time 180 https://zenodo.org/records/3368306/files/pace2019_track1_vc_exact_all.zip -o pace.zip
+          echo '33e9a2b7a064dce16ed1c5d1718a97ba  pace.zip' | md5sum -c
+          sha256sum pace.zip | tee evidence/pace-sha256.txt
+          python - <<'PY'
+          import zipfile,csv,collections
+          rows=[]
+          with zipfile.ZipFile('pace.zip') as z:
+              for name in z.namelist():
+                  if not name.endswith(('.hgr','.gr')): continue
+                  n=m=None
+                  edges=set()
+                  for line in z.read(name).decode().splitlines():
+                      p=line.split()
+                      if not p or p[0]=='c': continue
+                      if p[0]=='p':
+                          assert n is None
+                          n,m=map(int,p[-2:])
+                      else:
+                          u,v=map(int,p[-2:])
+                          assert n is not None and 1<=u<=n and 1<=v<=n and u!=v
+                          edges.add(tuple(sorted((u,v))))
+                  assert n is not None and len(edges)==m
+                  d=collections.Counter(x for e in edges for x in e)
+                  delta=max(d.values(),default=0)
+                  rows.append((name,n,m,delta,delta<=7))
+          assert len(rows)==200,len(rows)
+          with open('evidence/pace-census.csv','w') as f:
+              w=csv.writer(f);w.writerow(['file','n','m','max_degree','eligible']);w.writerows(rows)
+          print('PACE_COUNT',len(rows),'MIS7_COUNT',sum(r[-1] for r in rows))
+          PY
+      - name: Preserve census
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mis7-pace-census
+          path: evidence/
+          retention-days: 3
