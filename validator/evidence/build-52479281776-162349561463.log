@@ -1,0 +1,270 @@
+﻿2026-12-29T08:11:48.9036324Z Current runner version: '2.338.2'
+2026-12-29T08:11:48.9053424Z ##[group]Runner Image Provisioner
+2026-12-29T08:11:48.9054102Z Hosted Compute Agent
+2026-12-29T08:11:48.9054820Z Version: 20261111.635
+2026-12-29T08:11:48.9055277Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T08:11:48.9055808Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T08:11:48.9056325Z Worker ID: {0a78120e-c479-46b4-a0f1-db1ecad518e8}
+2026-12-29T08:11:48.9056831Z Region: us-west-2
+2026-12-29T08:11:48.9057225Z Cloud: AWS
+2026-12-29T08:11:48.9057608Z ##[endgroup]
+2026-12-29T08:11:48.9058774Z ##[group]Operating System
+2026-12-29T08:11:48.9059241Z Ubuntu
+2026-12-29T08:11:48.9059599Z 24.04.5
+2026-12-29T08:11:48.9059961Z LTS
+2026-12-29T08:11:48.9060326Z ##[endgroup]
+2026-12-29T08:11:48.9060730Z ##[group]Runner Image
+2026-12-29T08:11:48.9061154Z Image: ubuntu-24.04
+2026-12-29T08:11:48.9061553Z Version: 20261129.29.1
+2026-12-29T08:11:48.9062482Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T08:11:48.9063577Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T08:11:48.9064307Z ##[endgroup]
+2026-12-29T08:11:48.9065386Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T08:11:48.9067313Z Contents: read
+2026-12-29T08:11:48.9067740Z Metadata: read
+2026-12-29T08:11:48.9068163Z ##[endgroup]
+2026-12-29T08:11:48.9069693Z Secret source: Actions
+2026-12-29T08:11:48.9070300Z Cache mode: write
+2026-12-29T08:11:48.9070828Z Prepare workflow directory
+2026-12-29T08:11:48.9299041Z Prepare all required actions
+2026-12-29T08:11:48.9350272Z Getting action download info
+2026-12-29T08:11:49.3696076Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-29T08:11:50.7325041Z Complete job name: build (dimacs)
+2026-12-29T08:11:50.7908779Z ##[group]Run set -euxo pipefail
+2026-12-29T08:11:50.7909439Z [36;1mset -euxo pipefail[0m
+2026-12-29T08:11:50.7909978Z [36;1mmkdir evidence[0m
+2026-12-29T08:11:50.7910491Z [36;1mcase "dimacs" in[0m
+2026-12-29T08:11:50.7910955Z [36;1m  pace)[0m
+2026-12-29T08:11:50.7911609Z [36;1m    git clone https://github.com/KarlsruheMIS/pace-2019.git src[0m
+2026-12-29T08:11:50.7912263Z [36;1m    cd src[0m
+2026-12-29T08:11:50.7912811Z [36;1m    git checkout 5184adaba64b0f499043ec33a02b47891a895a61[0m
+2026-12-29T08:11:50.7913442Z [36;1m    sudo apt-get update[0m
+2026-12-29T08:11:50.7914107Z [36;1m    sudo apt-get install -y scons[0m
+2026-12-29T08:11:50.7915018Z [36;1m    bash compile.sh 2>&1 | tee ../evidence/build.log[0m
+2026-12-29T08:11:50.7915646Z [36;1m    ;;[0m
+2026-12-29T08:11:50.7916069Z [36;1m  kamis)[0m
+2026-12-29T08:11:50.7916619Z [36;1m    git clone https://github.com/KarlsruheMIS/KaMIS.git src[0m
+2026-12-29T08:11:50.7917243Z [36;1m    cd src[0m
+2026-12-29T08:11:50.7917900Z [36;1m    git checkout 2e4b3861b8063f05e8520434b97ce59e21ca49e7[0m
+2026-12-29T08:11:50.7918556Z [36;1m    git submodule update --init --recursive[0m
+2026-12-29T08:11:50.7919263Z [36;1m    bash compile_withcmake.sh 2>&1 | tee ../evidence/build.log[0m
+2026-12-29T08:11:50.7919891Z [36;1m    ;;[0m
+2026-12-29T08:11:50.7920324Z [36;1m  dimacs)[0m
+2026-12-29T08:11:50.7920889Z [36;1m    git clone https://github.com/darrenstrash/open-mcs.git src[0m
+2026-12-29T08:11:50.7921536Z [36;1m    cd src[0m
+2026-12-29T08:11:50.7922166Z [36;1m    sha256sum data.tar.gz | tee ../evidence/data-sha256.txt[0m
+2026-12-29T08:11:50.7922903Z [36;1m    tar -tzf data.tar.gz | tee ../evidence/data-members.txt[0m
+2026-12-29T08:11:50.7923550Z [36;1m    tar -xzf data.tar.gz[0m
+2026-12-29T08:11:50.7924109Z [36;1m    make -j2 2>&1 | tee ../evidence/build.log[0m
+2026-12-29T08:11:50.7924904Z [36;1m    ;;[0m
+2026-12-29T08:11:50.7925338Z [36;1mesac[0m
+2026-12-29T08:11:50.7925852Z [36;1mgit rev-parse HEAD | tee ../evidence/commit.txt[0m
+2026-12-29T08:11:50.7926631Z [36;1mfind . -type f -executable | tee ../evidence/executables.txt[0m
+2026-12-29T08:11:51.1846259Z shell: /usr/bin/bash -e {0}
+2026-12-29T08:11:51.1847445Z ##[endgroup]
+2026-12-29T08:11:51.1960003Z + mkdir evidence
+2026-12-29T08:11:51.1961778Z + case "dimacs" in
+2026-12-29T08:11:51.1962573Z + git clone https://github.com/darrenstrash/open-mcs.git src
+2026-12-29T08:11:51.2744788Z Cloning into 'src'...
+2026-12-29T08:11:52.1278112Z + cd src
+2026-12-29T08:11:52.1280170Z + sha256sum data.tar.gz
+2026-12-29T08:11:52.1281477Z + tee ../evidence/data-sha256.txt
+2026-12-29T08:11:52.1363305Z 75cf83ac79a684acc94c52c636031807eb26971025190eba8b9f7d49305f8c5c  data.tar.gz
+2026-12-29T08:11:52.1365413Z + tar -tzf data.tar.gz
+2026-12-29T08:11:52.1366385Z + tee ../evidence/data-members.txt
+2026-12-29T08:11:52.1387077Z data/
+2026-12-29T08:11:52.1388067Z data/brock200_1.graph
+2026-12-29T08:11:52.1390313Z data/brock200_2.graph
+2026-12-29T08:11:52.1391473Z data/brock200_3.graph
+2026-12-29T08:11:52.1394651Z data/brock200_4.graph
+2026-12-29T08:11:52.1397232Z data/brock400_1.graph
+2026-12-29T08:11:52.1412406Z data/brock400_2.graph
+2026-12-29T08:11:52.1427429Z data/brock400_3.graph
+2026-12-29T08:11:52.1441510Z data/brock400_4.graph
+2026-12-29T08:11:52.1456965Z data/brock800_1.graph
+2026-12-29T08:11:52.1515409Z data/brock800_2.graph
+2026-12-29T08:11:52.1573769Z data/brock800_3.graph
+2026-12-29T08:11:52.1632827Z data/brock800_4.graph
+2026-12-29T08:11:52.1691164Z data/c-fat200-1.graph
+2026-12-29T08:11:52.1692168Z data/c-fat200-2.graph
+2026-12-29T08:11:52.1693648Z data/c-fat200-5.graph
+2026-12-29T08:11:52.1695125Z data/c-fat500-1.graph
+2026-12-29T08:11:52.1696423Z data/c-fat500-10.graph
+2026-12-29T08:11:52.1702289Z data/c-fat500-2.graph
+2026-12-29T08:11:52.1705044Z data/c-fat500-5.graph
+2026-12-29T08:11:52.1709359Z data/hamming10-2.graph
+2026-12-29T08:11:52.1806795Z data/hamming10-4.graph
+2026-12-29T08:11:52.1906720Z data/hamming6-2.graph
+2026-12-29T08:11:52.1908509Z data/hamming6-4.graph
+2026-12-29T08:11:52.1910011Z data/hamming8-2.graph
+2026-12-29T08:11:52.1913497Z data/hamming8-4.graph
+2026-12-29T08:11:52.1917915Z data/johnson16-2-4.graph
+2026-12-29T08:11:52.1919510Z data/johnson32-2-4.graph
+2026-12-29T08:11:52.1940744Z data/johnson8-2-4.graph
+2026-12-29T08:11:52.1942162Z data/johnson8-4-4.graph
+2026-12-29T08:11:52.1943502Z data/keller4.graph
+2026-12-29T08:11:52.1944948Z data/keller5.graph
+2026-12-29T08:11:52.1992436Z data/keller6.graph
+2026-12-29T08:11:52.3228947Z data/MANN_a27.graph
+2026-12-29T08:11:52.3239827Z data/MANN_a45.graph
+2026-12-29T08:11:52.3338166Z data/MANN_a81.graph
+2026-12-29T08:11:52.4512346Z data/MANN_a9.graph
+2026-12-29T08:11:52.4512851Z data/p_hat1000-1.graph
+2026-12-29T08:11:52.4556485Z data/p_hat1000-2.graph
+2026-12-29T08:11:52.4631535Z data/p_hat1000-3.graph
+2026-12-29T08:11:52.4730117Z data/p_hat1500-1.graph
+2026-12-29T08:11:52.4849834Z data/p_hat1500-2.graph
+2026-12-29T08:11:52.5048679Z data/p_hat1500-3.graph
+2026-12-29T08:11:52.5306316Z data/p_hat300-1.graph
+2026-12-29T08:11:52.5309003Z data/p_hat300-2.graph
+2026-12-29T08:11:52.5315088Z data/p_hat300-3.graph
+2026-12-29T08:11:52.5322662Z data/p_hat500-1.graph
+2026-12-29T08:11:52.5334473Z data/p_hat500-2.graph
+2026-12-29T08:11:52.5352080Z data/p_hat500-3.graph
+2026-12-29T08:11:52.5375980Z data/p_hat700-1.graph
+2026-12-29T08:11:52.5396561Z data/p_hat700-2.graph
+2026-12-29T08:11:52.5433428Z data/p_hat700-3.graph
+2026-12-29T08:11:52.5480182Z data/san1000.graph
+2026-12-29T08:11:52.5548201Z data/san200_0.7_1.graph
+2026-12-29T08:11:52.5552333Z data/san200_0.7_2.graph
+2026-12-29T08:11:52.5554572Z data/san200_0.9_1.graph
+2026-12-29T08:11:52.5558816Z data/san200_0.9_2.graph
+2026-12-29T08:11:52.5561960Z data/san200_0.9_3.graph
+2026-12-29T08:11:52.5565889Z data/san400_0.5_1.graph
+2026-12-29T08:11:52.5576048Z data/san400_0.7_1.graph
+2026-12-29T08:11:52.5589861Z data/san400_0.7_2.graph
+2026-12-29T08:11:52.5603890Z data/san400_0.7_3.graph
+2026-12-29T08:11:52.5617732Z data/san400_0.9_1.graph
+2026-12-29T08:11:52.5632874Z data/sanr200_0.7.graph
+2026-12-29T08:11:52.5635200Z data/sanr200_0.9.graph
+2026-12-29T08:11:52.5639186Z data/sanr400_0.5.graph
+2026-12-29T08:11:52.5651829Z data/sanr400_0.7.graph
+2026-12-29T08:11:52.5669500Z + tar -xzf data.tar.gz
+2026-12-29T08:11:53.0038166Z + make -j2
+2026-12-29T08:11:53.0038690Z + tee ../evidence/build.log
+2026-12-29T08:11:53.0326579Z mkdir -p build
+2026-12-29T08:11:53.0333468Z mkdir -p bin
+2026-12-29T08:11:53.0335275Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MaxSubgraphAlgorithm.o' src/MaxSubgraphAlgorithm.cpp -MF build/MaxSubgraphAlgorithm.d
+2026-12-29T08:11:53.0341646Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/SparseIndependentSetColoringStrategy.o' src/SparseIndependentSetColoringStrategy.cpp -MF build/SparseIndependentSetColoringStrategy.d
+2026-12-29T08:11:54.1911088Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MISS.o' src/MISS.cpp -MF build/MISS.d
+2026-12-29T08:11:54.1913210Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/StaticOrderMISS.o' src/StaticOrderMISS.cpp -MF build/StaticOrderMISS.d
+2026-12-29T08:11:54.2154749Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MISR.o' src/MISR.cpp -MF build/MISR.d
+2026-12-29T08:11:54.2375245Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MISQ.o' src/MISQ.cpp -MF build/MISQ.d
+2026-12-29T08:11:54.2562482Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/OrderingTools.o' src/OrderingTools.cpp -MF build/OrderingTools.d
+2026-12-29T08:11:54.2648887Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MCS.o' src/MCS.cpp -MF build/MCS.d
+2026-12-29T08:11:54.2875803Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/StaticOrderMCS.o' src/StaticOrderMCS.cpp -MF build/StaticOrderMCS.d
+2026-12-29T08:11:54.3103124Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MCR.o' src/MCR.cpp -MF build/MCR.d
+2026-12-29T08:11:54.3185101Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MCQ.o' src/MCQ.cpp -MF build/MCQ.d
+2026-12-29T08:11:54.3323163Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/SparseCliqueColoringStrategy.o' src/SparseCliqueColoringStrategy.cpp -MF build/SparseCliqueColoringStrategy.d
+2026-12-29T08:11:54.3405042Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/IndependentSetColoringStrategy.o' src/IndependentSetColoringStrategy.cpp -MF build/IndependentSetColoringStrategy.d
+2026-12-29T08:11:54.3548481Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/CliqueColoringStrategy.o' src/CliqueColoringStrategy.cpp -MF build/CliqueColoringStrategy.d
+2026-12-29T08:11:54.3631082Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/CliqueTools.o' src/CliqueTools.cpp -MF build/CliqueTools.d
+2026-12-29T08:11:54.3774232Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/GraphTools.o' src/GraphTools.cpp -MF build/GraphTools.d
+2026-12-29T08:11:54.3839622Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/MemoryManager.o' src/MemoryManager.cpp -MF build/MemoryManager.d
+2026-12-29T08:11:54.3906553Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/Algorithm.o' src/Algorithm.cpp -MF build/Algorithm.d
+2026-12-29T08:11:54.3994205Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/DegeneracyTools.o' src/DegeneracyTools.cpp -MF build/DegeneracyTools.d
+2026-12-29T08:11:54.4067672Z g++ -Winline -O2 -std=c++0x -g -MM -MT 'build/Tools.o' src/Tools.cpp -MF build/Tools.d
+2026-12-29T08:11:54.4222825Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MaxSubgraphAlgorithm.cpp -o build/MaxSubgraphAlgorithm.o
+2026-12-29T08:11:54.4339445Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/SparseIndependentSetColoringStrategy.cpp -o build/SparseIndependentSetColoringStrategy.o
+2026-12-29T08:11:55.6410048Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MISS.cpp -o build/MISS.o
+2026-12-29T08:11:55.6413054Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/StaticOrderMISS.cpp -o build/StaticOrderMISS.o
+2026-12-29T08:11:55.8728114Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MISR.cpp -o build/MISR.o
+2026-12-29T08:11:55.9743462Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MISQ.cpp -o build/MISQ.o
+2026-12-29T08:11:56.1130099Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/OrderingTools.cpp -o build/OrderingTools.o
+2026-12-29T08:11:56.4216835Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MCS.cpp -o build/MCS.o
+2026-12-29T08:11:56.5119733Z In file included from src/OrderingTools.cpp:20:
+2026-12-29T08:11:56.5137229Z src/SparseCliqueColoringStrategy.h: In function ‘void OrderingTools::InitialOrderingMCR(const std::vector<std::vector<int> >&, std::vector<int>&, std::vector<int>&, size_t&)’:
+2026-12-29T08:11:56.5139940Z src/SparseCliqueColoringStrategy.h:24:7: warning: inlining failed in call to ‘SparseCliqueColoringStrategy::~SparseCliqueColoringStrategy() noexcept’: --param max-inline-insns-single limit reached [-Winline]
+2026-12-29T08:11:56.5141275Z    24 | class SparseCliqueColoringStrategy : public ColoringStrategy
+2026-12-29T08:11:56.5141930Z       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-29T08:11:56.5142448Z src/OrderingTools.cpp:357:17: note: called from here
+2026-12-29T08:11:56.5142900Z   357 |                 } else {
+2026-12-29T08:11:56.5143336Z       |                 ^
+2026-12-29T08:11:56.5146008Z src/SparseCliqueColoringStrategy.h:24:7: warning: inlining failed in call to ‘SparseCliqueColoringStrategy::~SparseCliqueColoringStrategy() noexcept’: --param max-inline-insns-single limit reached [-Winline]
+2026-12-29T08:11:56.5147648Z    24 | class SparseCliqueColoringStrategy : public ColoringStrategy
+2026-12-29T08:11:56.5148139Z       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-29T08:11:56.5148559Z src/OrderingTools.cpp:357:17: note: called from here
+2026-12-29T08:11:56.5149016Z   357 |                 } else {
+2026-12-29T08:11:56.5149331Z       |                 ^
+2026-12-29T08:11:56.6485725Z In file included from src/MCS.h:19,
+2026-12-29T08:11:56.6486542Z                  from src/MCS.cpp:16:
+2026-12-29T08:11:56.6487731Z src/StaticOrderMCS.h: In constructor ‘MCS::MCS(const std::vector<std::vector<char> >&)’:
+2026-12-29T08:11:56.6489398Z src/StaticOrderMCS.h:25:7: warning: inlining failed in call to ‘StaticOrderMCS::~StaticOrderMCS() noexcept’: call is unlikely and code size would grow [-Winline]
+2026-12-29T08:11:56.6490308Z    25 | class StaticOrderMCS : public MCQ
+2026-12-29T08:11:56.6491315Z       |       ^~~~~~~~~~~~~~
+2026-12-29T08:11:56.6492319Z src/MCS.cpp:29:1: note: called from here
+2026-12-29T08:11:56.6492855Z    29 | }
+2026-12-29T08:11:56.6493280Z       | ^
+2026-12-29T08:11:56.6673350Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/StaticOrderMCS.cpp -o build/StaticOrderMCS.o
+2026-12-29T08:11:56.8052097Z In file included from src/OrderingTools.cpp:21:
+2026-12-29T08:11:56.8053828Z src/SparseIndependentSetColoringStrategy.h: In function ‘void OrderingTools::InitialOrderingMISR(const std::vector<std::vector<int> >&, std::vector<int>&, std::vector<int>&, size_t&)’:
+2026-12-29T08:11:56.8056462Z src/SparseIndependentSetColoringStrategy.h:21:7: warning: inlining failed in call to ‘SparseIndependentSetColoringStrategy::~SparseIndependentSetColoringStrategy() noexcept’: call is unlikely and code size would grow [-Winline]
+2026-12-29T08:11:56.8058189Z    21 | class SparseIndependentSetColoringStrategy : public ColoringStrategy
+2026-12-29T08:11:56.8058998Z       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-29T08:11:56.8059680Z src/OrderingTools.cpp:693:17: note: called from here
+2026-12-29T08:11:56.8060461Z   693 |                 } else {
+2026-12-29T08:11:56.8060977Z       |                 ^
+2026-12-29T08:11:56.9999546Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MCR.cpp -o build/MCR.o
+2026-12-29T08:11:57.0250042Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MCQ.cpp -o build/MCQ.o
+2026-12-29T08:11:57.2417891Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/SparseCliqueColoringStrategy.cpp -o build/SparseCliqueColoringStrategy.o
+2026-12-29T08:11:57.4635080Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/IndependentSetColoringStrategy.cpp -o build/IndependentSetColoringStrategy.o
+2026-12-29T08:11:57.7941469Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/CliqueColoringStrategy.cpp -o build/CliqueColoringStrategy.o
+2026-12-29T08:11:57.8993913Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/CliqueTools.cpp -o build/CliqueTools.o
+2026-12-29T08:11:58.1538120Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/GraphTools.cpp -o build/GraphTools.o
+2026-12-29T08:11:58.2394834Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/MemoryManager.cpp -o build/MemoryManager.o
+2026-12-29T08:11:58.2529077Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/Algorithm.cpp -o build/Algorithm.o
+2026-12-29T08:11:58.4398395Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/DegeneracyTools.cpp -o build/DegeneracyTools.o
+2026-12-29T08:11:58.9416270Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES -c src/Tools.cpp -o build/Tools.o
+2026-12-29T08:11:59.6507127Z g++ -Winline -O2 -std=c++0x -g -DALLOW_ALLOC_ZERO_BYTES build/MaxSubgraphAlgorithm.o build/SparseIndependentSetColoringStrategy.o build/MISS.o build/StaticOrderMISS.o build/MISR.o build/MISQ.o build/OrderingTools.o build/MCS.o build/StaticOrderMCS.o build/MCR.o build/MCQ.o build/SparseCliqueColoringStrategy.o build/IndependentSetColoringStrategy.o build/CliqueColoringStrategy.o build/CliqueTools.o build/GraphTools.o build/MemoryManager.o build/Algorithm.o build/DegeneracyTools.o build/Tools.o src/main.cpp -o bin/open-mcs
+2026-12-29T08:12:00.5243851Z rm build/GraphTools.d build/SparseIndependentSetColoringStrategy.d build/Algorithm.d build/StaticOrderMISS.d build/OrderingTools.d build/MCQ.d build/StaticOrderMCS.d build/Tools.d build/CliqueColoringStrategy.d build/MemoryManager.d build/MCR.d build/DegeneracyTools.d build/SparseCliqueColoringStrategy.d build/CliqueTools.d build/MaxSubgraphAlgorithm.d build/MISQ.d build/IndependentSetColoringStrategy.d build/MISR.d build/MISS.d build/MCS.d
+2026-12-29T08:12:00.5248518Z + git rev-parse HEAD
+2026-12-29T08:12:00.5249162Z + tee ../evidence/commit.txt
+2026-12-29T08:12:00.5276021Z 735788af066fc8589f577036af521f22f45c2731
+2026-12-29T08:12:00.5279680Z + find . -type f -executable
+2026-12-29T08:12:00.5280115Z + tee ../evidence/executables.txt
+2026-12-29T08:12:00.5291576Z ./.git/hooks/push-to-checkout.sample
+2026-12-29T08:12:00.5291926Z ./.git/hooks/update.sample
+2026-12-29T08:12:00.5292269Z ./.git/hooks/post-update.sample
+2026-12-29T08:12:00.5292603Z ./.git/hooks/sendemail-validate.sample
+2026-12-29T08:12:00.5292909Z ./.git/hooks/applypatch-msg.sample
+2026-12-29T08:12:00.5293400Z ./.git/hooks/pre-merge-commit.sample
+2026-12-29T08:12:00.5293728Z ./.git/hooks/pre-commit.sample
+2026-12-29T08:12:00.5294560Z ./.git/hooks/fsmonitor-watchman.sample
+2026-12-29T08:12:00.5294890Z ./.git/hooks/pre-applypatch.sample
+2026-12-29T08:12:00.5295252Z ./.git/hooks/pre-rebase.sample
+2026-12-29T08:12:00.5295589Z ./.git/hooks/pre-push.sample
+2026-12-29T08:12:00.5295851Z ./.git/hooks/commit-msg.sample
+2026-12-29T08:12:00.5296092Z ./.git/hooks/pre-receive.sample
+2026-12-29T08:12:00.5296353Z ./.git/hooks/prepare-commit-msg.sample
+2026-12-29T08:12:00.5296649Z ./.git/description
+2026-12-29T08:12:00.5296881Z ./.git/info/exclude
+2026-12-29T08:12:00.5297098Z ./makefile
+2026-12-29T08:12:00.5297295Z ./test_fast.sh
+2026-12-29T08:12:00.5297495Z ./bin/open-mcs
+2026-12-29T08:12:00.5297718Z ./test_all.sh
+2026-12-29T08:12:00.5424777Z ##[group]Run actions/upload-artifact@v4
+2026-12-29T08:12:00.5425157Z with:
+2026-12-29T08:12:00.5425374Z   name: build-dimacs
+2026-12-29T08:12:00.5425651Z   path: evidence/
+2026-12-29T08:12:00.5425940Z   retention-days: 3
+2026-12-29T08:12:00.5426155Z   if-no-files-found: warn
+2026-12-29T08:12:00.5426406Z   compression-level: 6
+2026-12-29T08:12:00.5426625Z   overwrite: false
+2026-12-29T08:12:00.5426850Z   include-hidden-files: false
+2026-12-29T08:12:00.5427126Z ##[endgroup]
+2026-12-29T08:12:02.1666798Z (node:2896) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T08:12:02.1667627Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T08:12:02.1795342Z With the provided path, there will be 5 files uploaded
+2026-12-29T08:12:02.1799390Z Artifact name is valid!
+2026-12-29T08:12:02.1799932Z Root directory input is valid!
+2026-12-29T08:12:02.6346206Z Beginning upload of artifact content to blob storage
+2026-12-29T08:12:02.6524050Z (node:2896) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T08:12:02.9743550Z Uploaded bytes 2289
+2026-12-29T08:12:03.0647731Z Finished uploading artifact content to blob storage!
+2026-12-29T08:12:03.0648725Z SHA256 digest of uploaded artifact zip is e1523dfd84dffc9aaea31e784865a72ab908e6ec862e8f496fb33cb68faae7ff
+2026-12-29T08:12:03.0649309Z Finalizing artifact upload
+2026-12-29T08:12:03.4512848Z Artifact build-dimacs.zip successfully finalized. Artifact ID 18127860343
+2026-12-29T08:12:03.4513932Z Artifact build-dimacs has been successfully uploaded! Final size is 2289 bytes. Artifact ID is 18127860343
+2026-12-29T08:12:03.4518683Z Artifact download URL: https://github.com/abdullahte100/RAD03-MIS7-recheck/actions/runs/52479281776/artifacts/18127860343
+2026-12-29T08:12:03.4673167Z Cleaning up orphan processes
+2026-12-29T08:12:03.4937913Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
