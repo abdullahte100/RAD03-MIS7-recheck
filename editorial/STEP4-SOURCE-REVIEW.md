@@ -7,4 +7,4 @@ No additional binding selection or tie-break condition is stated in the algorith
 ## Question 2
 No extra property of the selected vertex is required by the MIS-7 analysis reviewed. Lemma 8 (p. 14, L702–705) asserts existence; Lemma 18 (pp. 30–31, L1742–1761) supplies the MIS-7 existence argument, not an additional rule to execute. Lemma 14 (p. 24, L1379–1389) uses the definition of optimal vertices, absence of short edges and the N* case; Eqs. (28)–(32) (p. 24, L1391–1406) split by neighbor-degree counts, and the transfer to MIS-6 (p. 25, L1407–1411) adds no requirement for the previously selected vertex. Step 4 uses the same two recursive subinstances.
 
-The author approved the qualified compatibility remark for the separate manuscript. The clarification distinguishes the formal algorithm from the Section 6.1 motivating priorities; the manuscript itself is not included here.
+The author approved the qualified compatibility remark for the manuscript. The clarification distinguishes the formal algorithm from the Section 6.1 motivating priorities; the unreviewed manuscript is now included in the public paper directory.

@@ -1,0 +1,9 @@
+--- a/RAD03-MIS7-review.tex
++++ b/RAD03-MIS7-review.tex
+@@ -195,5 +198,5 @@
+ The sole named author is the researcher. ChatGPT assisted with mathematical derivation, adversarial critique, coding and manuscript preparation. Python supplied exact rational computations; Z3 and cvc5 supplied the stated constraint checks. Rashdan was used for knowledge-record preservation and auditing only; no discovery direction or independent proof is attributed to it. The author must independently examine and approve this manuscript and claims. No human peer review, competitive benchmark, worldwide priority determination, or journal submission is claimed. The unrestricted-MIS upper bound is unchanged.
+ 
+-[Private evidence reference redacted for public distribution.]
++The public reproducibility repository is available at\newline \url{https://github.com/abdullahte100/RAD03-MIS7-recheck}.\newline Verified snapshot: \href{https://github.com/abdullahte100/RAD03-MIS7-recheck/commit/dac6bf0db55b4159d70cca9955dab32723c6830c}{\texttt{dac6bf0db55b}}. Its README specifies the exact checks, dependencies and file checksums. This handoff is a \emph{candidate for independent human review}, not a closure of the research.
+ 
+ \renewcommand{\refname}{References}

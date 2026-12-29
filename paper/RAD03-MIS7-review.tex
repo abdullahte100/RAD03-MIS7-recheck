@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{lineno}
+\hypersetup{hidelinks,pdftitle={A Vertex-Selection Refinement for MIS-7},pdfauthor={Abdullah Alanazi}}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem{lemma}{Lemma}
+\newcommand{\D}{\Delta w_7}
+\newcommand{\rad}{\textnormal{RAD-03-GLOBAL}}
+\title{A Vertex-Selection Refinement for Maximum Independent Set in Graphs of Maximum Degree Seven}
+\author{Abdullah Alanazi}
+\date{29 December 2026 \\[2pt]\small RAD-03-GLOBAL --- Candidate for independent human review}
+\begin{document}
+\maketitle
+\linenumbers
+\begin{abstract}
+We give a vertex-selection amendment to the bounded-degree maximum independent set (MIS) analysis of Xiao and Nagamochi. In their MIS-7 algorithm, the case of a degree-seven vertex with six degree-seven neighbors and one degree-six neighbor is strengthened by proving that an admissible alternative vertex can always be selected if the original choice fails the stronger bound. The external measure decrease for this selected case rises from \(22\Delta w_7\) to \(23\Delta w_7\). A separate parity argument certifies a mixed-degree case in the analysis of equation (28). With fixed rational logarithmic weights, the resulting recurrence system has a certified upper bound \(1.19685649\), improving the reported MIS-7 bound \(1.19698\). A more conservative transfer from the original MIS-5 technical report yields \(1.196922\). Both bounds concern the stated bounded-degree algorithm and inherit its established reduction and branching results. The running-time bound for unrestricted MIS is not improved here. This is a candidate for human review, not a claim of global priority.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph \(G\), the maximum independent set problem is to find an independent vertex set of maximum cardinality. MIS-7 denotes the restriction to graphs initially having maximum degree at most seven. We study the algorithm of Xiao and Nagamochi \cite{XN}, using the exact numbering in \emph{arXiv:1312.6260v1}, submitted 21 December 2013, rather than assuming the journal pagination or equation numbers agree. Their Table~1, Lemma~9 and Section~8 report the MIS-7 bound \(1.19698\); the rounded statement \(1.1970\) is not the comparison target.
+
+The amendment changes the choice of vertex in Step~4 only. It neither changes the optimization problem nor introduces a new reduction or branching transformation. The statement is a worst-case upper-bound refinement within the cited framework. Its mathematical content is a shared-neighborhood obstruction and the consequent improvement for one case of source equation~(31), supplemented by a parity correction for source equation~(28).
+
+\section{Preliminaries and Inherited Results}
+Write \(d(v)=|N(v)|\), where \(N(v)\) is the open neighborhood and \(N[v]=N(v)\cup\{v\}\). Let \(N_2(v)\) be the vertices at distance exactly two. Define
+\[
+ e_v=|E(G[N(v)])|,\quad
+ f_v=|E(N(v),N_2(v))|,\quad c_v=f_v-|N_2(v)|.
+\]
+In particular, \(c_v\ge0\), and
+\begin{align}
+ f_v&=\sum_{a\in N(v)}d(a)-d(v)-2e_v, \label{eq:f}\\
+ c_v&=\sum_{x\in N_2(v)}\bigl(|N(x)\cap N(v)|-1\bigr). \label{eq:c}
+\end{align}
+For \(v\) of degree seven, let \(k_i=|\{a\in N(v):d(a)=i\}|\). In Step~4 the graph has undergone all original reductions, has maximum degree seven and has no short edge. In particular every vertex has degree at least three; adjacent degree-seven vertices share at most three neighbors. Source \(N^*(v)\) is the set of neighbors with precisely one outer neighbor. In the reduced graph, \(N^*(v)=\varnothing\) implies that each neighbor has at least two outer neighbors; a degree-seven neighbor has at least three by the short-edge condition.
+
+For the inherited weights \(w_i\), put \(w_0=w_1=w_2=0\), \(w_7=1\), and \(w_i=w_7+(i-7)\D\) for \(i>7\), where \(\Delta w_i=w_i-w_{i-1}\) for \(i\ge3\). The measure is \(\mu(G)=\sum_{v\in V(G)} w_{d(v)}\). Source equations (1), (19), and (20) impose decreasing nonnegative increments, \(\Delta w_6\ge2\D\), \(w_3\ge18\D\), and the contraction inequalities \(w_i+w_j\ge w_{i+j-2}\) for \(3\le i,j\le7\). Source Lemma~4 bounds the external measure decrease in the inclusion branch by \((f_v+c_v)\D\) (other possible contributions can be ignored). Source Lemma~14, using Lemma~12(ii), bounds that decrease when \(N^*(v)\ne\varnothing\) by at least \(\min\{2w_3,w_3+8\D\}\ge26\D\).
+
+The original conditions for an optimal degree-seven vertex in Section~6.1 are: \(N^*(v)\ne\varnothing\), or \(k_7\le5\), or \(k_7=6\) and \(f_v+c_v\ge22-2k_3-k_4\), or \(k_7=7\) and \(f_v+c_v\ge26\). Source Lemma~8 guarantees an original optimal vertex. For the exclusion and inclusion branches, source equation~(2) uses respective lower bounds
+\[
+ A=w_7+\sum_{i=3}^7 k_i\Delta w_i,\qquad
+ B=w_7+\sum_{i=3}^7 k_iw_i+L,
+\]
+where \(L\) is the lower bound on external decrease, including allowed subsequent reductions.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}X@{}}
+\toprule
+Provenance & Result used or established \\
+\midrule
+Inherited: \cite{XN}, Secs.~2--6 & Reduced graph assumptions; original reduction, branching, reconstruction and optimal-vertex existence; measure transfer (Lemma~3).\\
+Inherited: \cite{XN}, Secs.~7--8 & MIS-6 recurrences and printed weights; high-degree and short-edge recurrences; external measure bounds and contraction conditions.\\
+Inherited: \cite{XN5}, Lemma~9 & Weighted MIS-5 bound with the more conservative printed constants; not re-proved here.\\
+This work & Shared-neighborhood classification and critical-neighbor obstruction; strengthened Step~4 selector; parity correction; fixed-witness rational verification.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Theorem C}
+We first prove a structural obstruction that explains why the selected instance of equation~(31) can be improved without modifying the branching operation.
+
+\begin{lemma}[Shared-neighborhood classification]\label{lem:classification}
+For a finite simple graph \(H\), define
+\[
+ t_H(v)=\sum_{z\notin N_H[v]}|N_H(v)\cap N_H(z)|.
+\]
+The condition \(t_H(v)\le1\) for every \(v\in V(H)\) is equivalent to every connected component of \(H\) being a clique, a three-vertex path, or a four-vertex path.
+\end{lemma}
+\begin{proof}
+Suppose first that a connected component contains a triangle but is not complete. Select a maximal clique \(Q\) with at least three vertices, and an outside vertex \(x\) adjacent to \(Q\), which exists by connectivity. Maximality prevents \(x\) from being adjacent to all of \(Q\). If there are at least two nonneighbors of \(x\) in \(Q\), each has a common neighbor with \(x\) inside \(Q\). If there is exactly one nonneighbor, it has at least two such common neighbors. Either way \(t_H(x)\ge2\).
+
+A triangle-free component with a vertex of degree at least three contains an induced claw. A leaf of the claw shares its center with the other two leaves and hence has \(t_H\ge2\). Otherwise a connected component is a path or a cycle. A cycle of length four yields two common neighbors for an opposite vertex; a longer cycle provides two distance-two vertices. A path on at least five vertices has an internal vertex with two distance-two vertices. These violate the inequality. Conversely, a clique and either indicated path satisfy it by direct counting.
+\end{proof}
+
+The archived six-vertex census has 156 nonisomorphic graphs and 17 survivors satisfying the condition. Lemma~\ref{lem:classification} explains the count: the allowable connected components of orders \(1,2,3,4,5,6\) have multiplicities \(1,1,2,2,1,1\), respectively, so the number of order-six multisets is the coefficient of \(z^6\) in
+\[
+ (1-z)^{-1}(1-z^2)^{-1}(1-z^3)^{-2}
+ (1-z^4)^{-2}(1-z^5)^{-1}(1-z^6)^{-1},
+\]
+which is 17. In particular \(P_4\) is allowed. Excluding \(C_4\), \(K_{1,3}\) and the diamond alone does not give the full classification. The existing census was not repeated as a search.
+
+Call a degree-seven vertex \(v\) \emph{critical at \(u\)} if \(u\in N(v)\), \(d(u)=6\), all its six other neighbors have degree seven, \(N^*(v)=\varnothing\), and
+\[
+ e_v=10,\qquad f_v=21,\qquad c_v\le1.
+\]
+
+\begin{lemma}[Critical-neighbor obstruction]\label{lem:obstruction}
+In a reduced graph of maximum degree seven without short edges, a degree-six vertex \(u\) with a nonempty set \(W=\{v\in N(u):d(v)=7\}\) cannot have every vertex of \(W\) critical at \(u\).
+\end{lemma}
+\begin{proof}
+Assume the contrary and put \(H=G[W]\). If \(v\in W\), then \(v\) has no neighbor in \(N(u)\setminus W\), because its only neighbor of degree below seven is \(u\). Writing \(h=d_H(v)\), the outer degree of \(u\) at \(v\) is \(5-h\). The assumption \(N^*(v)=\varnothing\) gives \(5-h\ge2\); the six other neighbors of \(v\) contribute at least three external edges each. Consequently
+\[
+ 2\le h\le3,\qquad 21=f_v\ge18+5-h.
+\]
+For a nonadjacent \(z\in W\setminus N_H[v]\), the vertices \(v,z\) already share \(u\). Each common neighbor in \(H\) makes one additional contribution to \(c_v\) in \eqref{eq:c}. Summing over such \(z\) yields \(t_H(v)\le c_v\le1\). By Lemma~\ref{lem:classification} and the bounds on \(h\), every component of \(H\) is \(K_3\) or \(K_4\). This reasoning allows lower-degree neighbors of \(u\) outside \(W\); it does not assume all six have degree seven.
+
+In a \(K_4\) component, let \(C=\{v,w_1,w_2,w_3\}\) be the component of \(v\) in \(H\). Each \(w_i\) is adjacent to \(u\), since \(W\subseteq N(u)\), and the \(w_i\) are pairwise adjacent, so \(\{u,w_1,w_2,w_3\}\) induces a \(K_4\) in \(G[N(v)]\) with six edges. Let \(x\) be one of the three remaining neighbors of \(v\); \(d(x)=7\), because \(u\) is the only neighbor of \(v\) of degree below seven. If \(x\) were adjacent to \(u\), then \(x\in W\) and \(x\) would be adjacent to \(v\), so \(x\) would belong to the component of \(v\) in \(H\), contradicting that this component is \(C\). If \(x\) were adjacent to some \(w_i\), then \(v\) and \(w_i\), which are adjacent vertices of degree seven, would have at least four common neighbors (\(u\), the two other members of \(C\), and \(x\)), contradicting the short-edge condition that adjacent degree-seven vertices share at most three neighbors. Hence the three remaining neighbors induce at most three edges among themselves and no edges to \(\{u,w_1,w_2,w_3\}\), so \(e_v\le6+3=9<10\), a contradiction.
+
+Consider a \(K_3\) component \(v,w,z\). Write \(N(v)=\{u,w,z\}\cup X_v\) with \(|X_v|=4\), and define \(X_w,X_z\) analogously. No vertex \(x\in X_v\) is adjacent to \(u\): otherwise \(x\in W\) (as \(d(x)=7\)) and \(x\) would be adjacent to \(v\), giving \(d_H(v)\ge3\). Thus \(u\) has exactly two neighbors in \(N(v)\), namely \(w\) and \(z\). For every other \(a\in N(v)\), both \(a\) and \(v\) have degree seven and are adjacent, so the degree of \(a\) in \(G[N(v)]\) equals \(|N(v)\cap N(a)|\le3\). Since \(e_v=10\), all six must have inner degree exactly three. Each of \(w,z\) has exactly one edge to \(X_v\); hence each pair of component vertices shares exactly one outside neighbor. The corresponding three shared vertices must be distinct. Indeed, a triple-shared vertex would have two edges to \(w,z\) in \(N(v)\). The induced graph on \(X_v\) has five edges (the sum of its four inner degrees is 12 and there are two cross edges), so every vertex of \(X_v\) has at least two neighbors there. This would give the triple-shared vertex inner degree at least four.
+
+Denote the three shared vertices by \(x_{vw},x_{vz},x_{wz}\). The graph on \(X_w\) is a \(K_4\) minus one edge, and its two vertices \(x_{vw},x_{wz}\) each have inner degree two within \(X_w\), since each has a cross edge to a component mate. Thus they are the endpoints of the missing edge. Let \(a,b\) be the two remaining vertices of \(X_w\). Both are adjacent to \(x_{vw}\) and to \(w\), and neither is adjacent to \(v\) (otherwise \(v\) and \(w\) would have the four common neighbors \(u,z,x_{vw}\) and that vertex). Therefore \(a,b\in N_2(v)\), each with at least two neighbors inside \(N(v)\). Equation~\eqref{eq:c} gives \(c_v\ge2\), a contradiction. Every contribution considered is forced by the actual neighborhoods, so arbitrary further extensions cannot remove it.
+\end{proof}
+
+\begin{theoremC}[Strengthened Step~4 selector]
+In the inherited MIS-7 Step~4, there is an original-admissible optimal vertex such that either its case is not source equation~(31) with \(i=6\), or its external measure decrease is at least \(23\D\). The first branch and all other original branching transformations remain unchanged.
+\end{theoremC}
+\begin{proof}
+Choose any original optimal vertex using Lemma~8 of \cite{XN}. If it is outside the \(i=6\) case, keep it. If \(N^*(v)\ne\varnothing\), the inherited external estimate is at least \(26\D\), so it already suffices. Otherwise let \(u\) be its unique degree-six neighbor and inspect \(W\) from Lemma~\ref{lem:obstruction}. For any \(w\in W\), \(k_7(w)\le5\) suffices by original optimal condition (ii). If \(k_7(w)=6\), its only below-seven neighbor is \(u\). The vertex is acceptable if \(N^*(w)\ne\varnothing\) or \(f_w+c_w\ge23\), by the inherited bounds and original optimal conditions (i), (iii). No vertex of \(W\) can have \(k_7=7\).
+
+If none is acceptable, every \(w\in W\) has \(k_7=6\), \(N^*=\varnothing\) and \(f_w+c_w\le22\). From \eqref{eq:f}, \(f_w=41-2e_w\), which is odd, and the outer-degree lower bounds give \(f_w\ge20\). Hence \(f_w=21,\ e_w=10,\ c_w\le1\). This contradicts Lemma~\ref{lem:obstruction}. The desired selection therefore exists. It can be made by polynomial-time inspection of neighborhoods. The algorithm uses the original two subinstances, so correctness, reconstruction, termination and polynomial-space traversal are inherited.
+\end{proof}
+
+\paragraph{Remark (compatibility of the selection).}
+The vertex selected in the proof of Theorem~C satisfies at least one of the original optimal-vertex conditions of Section~6.1 of \cite{XN}. Step~4 imposes no additional mandatory selection or tie-breaking condition, and neither Lemma~8 nor Lemma~14 requires an additional property of the selected vertex beyond the stated hypotheses and the original definition of optimality. The preference described in Section~6.1 for vertices with \(N^*(v)\ne\varnothing\), a lexicographically small neighbor-degree vector, or a large external-decrease bound motivates the definition of optimality but is not specified as an additional mandatory rule in Step~4. Thus the replacement preserves the other recurrences and affects only the recurrence for the selected case.
+
+In source equation~(31), the recurrence for \(i=5\) stays unchanged; only for \(i=6\) the two measure decreases become
+\[
+ \boxed{A=w_7+6\D+\Delta w_6,\qquad
+ B=7w_7+w_6+23\D.}
+\]
+This is a statement about the choice of a suitable vertex, not a claim that every vertex in the original case enjoys the strengthened decrease.
+
+\paragraph{Relation to the existing 37-vertex witness.}
+The archived graph (atlas case 74, completed to 37 vertices and 129 edges) has a degree-six center whose six degree-seven neighbors have \(e_v=10\) and \(f_v=21\). The independently read edge list gives \(|N_2(v)|=13,14,13,14,14,14\) for these six vertices, hence \(c_v=8,7,8,7,7,7\). It disproves the weaker proposal that some such neighbor must have \(e_v\le9\), subject to the archived witness conditions. It does not contradict Lemma~\ref{lem:obstruction}: the additional requirement \(c_v\le1\) fails at every one of them. No new graph was searched, nor is full original reducedness claimed for this witness.
+
+\section{Equation (28) Parity Correction}
+For \(k_7\le5\), the direct measure bounds are
+\begin{align*}
+ A&=w_7+\sum_{i=3}^7k_i\Delta w_i,\\
+ B&=w_7+\sum_{i=3}^7k_iw_i+(14+k_7)\D.
+\end{align*}
+The source displays homogeneous instances in (28). We explicitly cover the mixed compositions rather than assuming that those displayed inequalities alone suffice at the new fixed weights. There are \(\binom{11}{4}-5=325\) nonnegative degree distributions with sum seven and \(k_7\le5\).
+
+For the particular distribution \((k_3,k_4,k_5,k_6,k_7)=(0,0,0,2,5)\), the direct external lower bound uses \(19\D\). The resulting branching sum at our fixed logarithmic weights is strictly above one; its rational lower bound is \(1.001187477492769407\). But \eqref{eq:f} gives \(f_v=40-2e_v\), so \(f_v\) is even. When \(N^*=\varnothing\), \(f_v\ge19\) therefore implies \(f_v\ge20\); if \(N^*\ne\varnothing\), the inherited bound is at least \(26\D\). Replacing the external lower bound \(19\D\) by \(20\D\) is valid in both cases. The resulting branching sum has rational upper bound \(0.999828360053421544<1\). All other 324 direct inequalities pass without the correction. No weight was changed. This is an obstruction to the loose numerical estimate, not an independently realized graph counterexample.
+
+\section{Certified Numerical Verification}
+Set \(x_i=w_i\log b\), where \(b\) is a candidate exponential base. With the zero weights and the same linear extension at high degrees, use the following exact rational values (finite decimals):
+\[
+\begin{array}{c|r}
+i & x_i\\ \hline
+3&0.1164532909577558\\
+4&0.1413659759671772\\
+5&0.1601314116507670\\
+6&0.1732976317622870\\
+7&0.1796985259403913
+\end{array}
+\]
+There is no reoptimization. In the new verifier all formula instances are reconstructed from the reference and the stated amendments, rather than loading the previous generated coefficient table. For each positive logarithmic decrease pair \((a,b')\) we require \(\exp(-a)+\exp(-b')\le1\). A finite Taylor series gives a rational lower bound for \(\exp(t)\) for \(t\ge0\); bounding the omitted tail by a geometric series yields a rational upper bound. Taking reciprocals bounds \(\exp(-t)\). For a positive rational \(q\ge1\), the expansion of \(\log q\) in powers of \((q-1)/(q+1)\) gives outward rational bounds for transfers. Exact \texttt{Fraction} comparisons determine acceptance.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Constraint family & Instances\\
+\midrule
+Source (21)--(25), (28)--(32), with (31) amended at \(i=6\) & 45\\
+Homogeneous linear conditions: (1), (19), (20) &23\\
+Source (33): weighted transfer from MIS-6 &4\\
+\midrule
+Main system &72\\
+Additional mixed degree distributions for (28) &325\\
+Source MIS-6: (7)--(13), (16), with original shifts &125\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The maximum upper bound for the main branching sums is
+\(0.999999994980927\), at (32). The outward-rounded base upper bound is
+\[
+ \exp(x_7)\le1.196856487543162 < 1.19685649.
+\]
+The MIS-6 reconstruction, with the source's printed weight values and the conservative common-neighbor count described below, has maximum branching-sum upper bound
+\[0.999998932250343615.\]
+The four transfer constraints (33) pass as strict inequalities for the indicated fixed \(x_i\). As the initial MIS-7 measure is at most \(n\), with unchanged reductions and branching rules the comparison yields an \(O^*(1.19685649^n)\) time upper bound, conditional on the inherited weighted MIS-5 input in Section~7.5. Here \(O^*\) suppresses polynomial factors in the input size.
+
+\paragraph{Conservative transfer.}
+The source's Section~7.5 uses MIS-5 base \(1.17366\) with weights \((0.50907,0.82427,1)\). The original Kyoto technical report \cite{XN5}, Lemma~9, states \(1.1737\) with \((0.5091,0.8243,1)\); its Section~7.11 prints a different finer set (\(1.17367\), \(0.50906,0.82426,1\)). We do not silently identify these statements. Keeping the printed MIS-6 weights, choose base \(q_6=1.18928\) for the more conservative transfer. Its three MIS-5 inequalities are certified, and its branching inequalities only improve relative to \(1.18922\). Scale all \(x_i\) by \(1.00030\), which preserves homogeneous linear constraints and improves every strict branching sum; the four weighted transfer inequalities also pass. The certified base bound is
+\[
+ \exp(1.00030 x_7)\le1.196921011286341608
+ <1.196922<1.19698.
+\]
+Thus a conservative \(O^*(1.196922^n)\) bound follows with the explicitly stated older weighted theorem as a premise. Neither certificate establishes optimality of the new exponential base.
+
+\section{Limitations and Tool Disclosure}
+The source trace in the recheck package distinguishes the original optimal condition in Section~6.1, equation~(27), Lemma~14, equation~(31) at \(i=5,6\), and the existence argument in Lemma~18: original statements remain intact, and only the selected \(i=6\) recurrence changes. The source's printed \(p=4\) in (10) for three common vertices is inconsistent with its preceding definition; the verifier uses the weaker \(p=3\), consistent with the subsequent special-case formula. The prose preceding (24) mentions \(\Delta w_6\) while the displayed equation uses \(\Delta w_7\); we use the weaker displayed bound. In (1) increments are defined for \(i\ge3\); the printed inequality at \(i=2\) is incompatible with the zero weights, so the verifier uses their defined range and linear extension. These points, and the difference in MIS-5 constants, are explicit objects for human review.
+
+The complete source proofs of reductions, the branching transformations and the lower-degree algorithm remain inherited premises, not independently formalized here. The archived earlier search had UNKNOWN results on atlas cases 52, 53 and 73 before finding SAT on case 74. Those UNKNOWN results are not promoted to UNSAT and are not needed for the theorem.
+
+\paragraph{Independent rechecks and provenance.}
+The archived Z3 4.15.4 queries for the \(K_3\) and \(K_4\) counterexample projections returned UNSAT; both query files were rechecked using cvc5 and again returned UNSAT. For the editorial recheck, the officially published cvc5 1.3.1 Python wheel for CPython 3.12 on Linux x86-64 from PyPI (\url{https://pypi.org/project/cvc5/1.3.1/}) was installed in an isolated environment; its SHA-256 matched the published wheel checksum, and the installed package and native libraries were byte-identical to the wheel contents. The wheel itself reports \texttt{1.3.1-modified} through \texttt{getVersion()}; this is the as-distributed build label, not a local modification made for this study. The publisher's precise reason for the suffix was not independently established. The selector arithmetic and parity queries also returned UNSAT in cvc5. No current counterexample query returned UNKNOWN. This is independent solver agreement, not independently machine-checked Z3 proof certificates; completeness of the projections follows from the human-readable structural argument, not from solver output alone. The numeric certificate was rederived with independent Python code and the 325 composition identifiers compared by an independent stars-and-bars enumeration.
+
+The sole named author is the researcher. ChatGPT assisted with mathematical derivation, adversarial critique, coding and manuscript preparation. Python supplied exact rational computations; Z3 and cvc5 supplied the stated constraint checks. Rashdan was used for knowledge-record preservation and auditing only; no discovery direction or independent proof is attributed to it. The author must independently examine and approve this manuscript and claims. No human peer review, competitive benchmark, worldwide priority determination, or journal submission is claimed. The unrestricted-MIS upper bound is unchanged.
+
+The public reproducibility repository is available at\newline \url{https://github.com/abdullahte100/RAD03-MIS7-recheck}.\newline Verified snapshot: \href{https://github.com/abdullahte100/RAD03-MIS7-recheck/commit/dac6bf0db55b4159d70cca9955dab32723c6830c}{\texttt{dac6bf0db55b}}. Its README specifies the exact checks, dependencies and file checksums. This handoff is a \emph{candidate for independent human review}, not a closure of the research.
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{XN}
+M. Xiao and H. Nagamochi.
+\newblock Exact algorithms for maximum independent set.
+\newblock \emph{Information and Computation}, 255 (2017), 126--146.
+\newblock \href{https://doi.org/10.1016/j.ic.2017.06.001}{doi:10.1016/j.ic.2017.06.001}.
+Equation references use \href{https://arxiv.org/abs/1312.6260v1}{arXiv:1312.6260v1} (21 December 2013).
+
+\bibitem{XN5}
+M. Xiao and H. Nagamochi.
+\newblock An exact algorithm for maximum independent set in degree-5 graphs.
+\newblock Kyoto University, Technical Report 2013-003, 11 April 2013.
+\newblock \url{https://www.amp.i.kyoto-u.ac.jp/tecrep/ps_file/2013/2013-003.pdf}.
+\end{thebibliography}
+\end{document}

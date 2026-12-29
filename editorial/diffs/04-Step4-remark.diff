@@ -1,0 +1,10 @@
+--- a/RAD03-MIS7-review.tex
++++ b/RAD03-MIS7-review.tex
+@@ -118,4 +118,7 @@
+ \end{proof}
+ 
++\paragraph{Remark (compatibility of the selection).}
++The vertex selected in the proof of Theorem~C satisfies at least one of the original optimal-vertex conditions of Section~6.1 of \cite{XN}. Step~4 imposes no additional mandatory selection or tie-breaking condition, and neither Lemma~8 nor Lemma~14 requires an additional property of the selected vertex beyond the stated hypotheses and the original definition of optimality. The preference described in Section~6.1 for vertices with \(N^*(v)\ne\varnothing\), a lexicographically small neighbor-degree vector, or a large external-decrease bound motivates the definition of optimality but is not specified as an additional mandatory rule in Step~4. Thus the replacement preserves the other recurrences and affects only the recurrence for the selected case.
++
+ In source equation~(31), the recurrence for \(i=5\) stays unchanged; only for \(i=6\) the two measure decreases become
+ \[
