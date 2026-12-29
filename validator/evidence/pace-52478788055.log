@@ -1,0 +1,129 @@
+﻿2026-12-29T08:08:33.6175303Z Current runner version: '2.338.2'
+2026-12-29T08:08:33.6201326Z ##[group]Runner Image Provisioner
+2026-12-29T08:08:33.6202209Z Hosted Compute Agent
+2026-12-29T08:08:33.6202759Z Version: 20261207.648
+2026-12-29T08:08:33.6203570Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T08:08:33.6204396Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T08:08:33.6205012Z Worker ID: {f940f741-4188-44f8-90fc-f30b4683fbf7}
+2026-12-29T08:08:33.6205738Z Region: eastus
+2026-12-29T08:08:33.6206258Z Cloud: Azure
+2026-12-29T08:08:33.6206732Z ##[endgroup]
+2026-12-29T08:08:33.6209295Z ##[group]Operating System
+2026-12-29T08:08:33.6209906Z Ubuntu
+2026-12-29T08:08:33.6210422Z 26.04.1
+2026-12-29T08:08:33.6210923Z LTS
+2026-12-29T08:08:33.6211391Z ##[endgroup]
+2026-12-29T08:08:33.6211922Z ##[group]Runner Image
+2026-12-29T08:08:33.6212477Z Image: ubuntu-26.04
+2026-12-29T08:08:33.6212959Z Version: 20261214.36.1
+2026-12-29T08:08:33.6214184Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T08:08:33.6215621Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T08:08:33.6216549Z ##[endgroup]
+2026-12-29T08:08:33.6217673Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T08:08:33.6220193Z Contents: read
+2026-12-29T08:08:33.6221193Z Metadata: read
+2026-12-29T08:08:33.6221727Z ##[endgroup]
+2026-12-29T08:08:33.6223817Z Secret source: Actions
+2026-12-29T08:08:33.6224760Z Cache mode: write
+2026-12-29T08:08:33.6225845Z Prepare workflow directory
+2026-12-29T08:08:33.6475571Z Prepare all required actions
+2026-12-29T08:08:33.6527223Z Getting action download info
+2026-12-29T08:08:33.9203283Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-29T08:08:34.1261379Z Complete job name: census
+2026-12-29T08:08:34.1880713Z ##[group]Run set -euxo pipefail
+2026-12-29T08:08:34.1881296Z [36;1mset -euxo pipefail[0m
+2026-12-29T08:08:34.1881860Z [36;1mmkdir -p evidence[0m
+2026-12-29T08:08:34.1882879Z [36;1mcurl -fL --retry 2 --max-time 180 https://zenodo.org/records/3368306/files/pace2019_track1_vc_exact_all.zip -o pace.zip[0m
+2026-12-29T08:08:34.1883868Z [36;1mecho '33e9a2b7a064dce16ed1c5d1718a97ba  pace.zip' | md5sum -c[0m
+2026-12-29T08:08:34.1884503Z [36;1msha256sum pace.zip | tee evidence/pace-sha256.txt[0m
+2026-12-29T08:08:34.1885012Z [36;1mpython - <<'PY'[0m
+2026-12-29T08:08:34.1885440Z [36;1mimport zipfile,csv,collections[0m
+2026-12-29T08:08:34.1886006Z [36;1mrows=[][0m
+2026-12-29T08:08:34.1886428Z [36;1mwith zipfile.ZipFile('pace.zip') as z:[0m
+2026-12-29T08:08:34.1886922Z [36;1m    for name in z.namelist():[0m
+2026-12-29T08:08:34.1887423Z [36;1m        if not name.endswith(('.hgr','.gr')): continue[0m
+2026-12-29T08:08:34.1888329Z [36;1m        n=m=None[0m
+2026-12-29T08:08:34.1888854Z [36;1m        edges=set()[0m
+2026-12-29T08:08:34.1889324Z [36;1m        for line in z.read(name).decode().splitlines():[0m
+2026-12-29T08:08:34.1889837Z [36;1m            p=line.split()[0m
+2026-12-29T08:08:34.1890392Z [36;1m            if not p or p[0]=='c': continue[0m
+2026-12-29T08:08:34.1890869Z [36;1m            if p[0]=='p':[0m
+2026-12-29T08:08:34.1891346Z [36;1m                assert n is None[0m
+2026-12-29T08:08:34.1891811Z [36;1m                n,m=map(int,p[-2:])[0m
+2026-12-29T08:08:34.1892257Z [36;1m            else:[0m
+2026-12-29T08:08:34.1892684Z [36;1m                u,v=map(int,p[-2:])[0m
+2026-12-29T08:08:34.1893216Z [36;1m                assert n is not None and 1<=u<=n and 1<=v<=n and u!=v[0m
+2026-12-29T08:08:34.1893786Z [36;1m                edges.add(tuple(sorted((u,v))))[0m
+2026-12-29T08:08:34.1894317Z [36;1m        assert n is not None and len(edges)==m[0m
+2026-12-29T08:08:34.1894984Z [36;1m        d=collections.Counter(x for e in edges for x in e)[0m
+2026-12-29T08:08:34.1895685Z [36;1m        delta=max(d.values(),default=0)[0m
+2026-12-29T08:08:34.1896245Z [36;1m        rows.append((name,n,m,delta,delta<=7))[0m
+2026-12-29T08:08:34.1896921Z [36;1massert len(rows)==200,len(rows)[0m
+2026-12-29T08:08:34.1897432Z [36;1mwith open('evidence/pace-census.csv','w') as f:[0m
+2026-12-29T08:08:34.1898368Z [36;1m    w=csv.writer(f);w.writerow(['file','n','m','max_degree','eligible']);w.writerows(rows)[0m
+2026-12-29T08:08:34.1899213Z [36;1mprint('PACE_COUNT',len(rows),'MIS7_COUNT',sum(r[-1] for r in rows))[0m
+2026-12-29T08:08:34.1900062Z [36;1mPY[0m
+2026-12-29T08:08:34.1924154Z shell: /usr/bin/bash -e {0}
+2026-12-29T08:08:34.1924883Z ##[endgroup]
+2026-12-29T08:08:34.2019782Z + mkdir -p evidence
+2026-12-29T08:08:34.2033321Z + curl -fL --retry 2 --max-time 180 https://zenodo.org/records/3368306/files/pace2019_track1_vc_exact_all.zip -o pace.zip
+2026-12-29T08:08:34.2305049Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-29T08:08:34.2305918Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-29T08:08:34.2306436Z 
+2026-12-29T08:08:35.5431678Z   0      0   0      0   0      0      0      0                              0
+2026-12-29T08:08:36.5441371Z   0      0   0      0   0      0      0      0           00:01              0
+2026-12-29T08:08:37.5514265Z   0      0   0      0   0      0      0      0           00:02              0
+2026-12-29T08:08:38.6063141Z 100  55417   0  55417   0      0  16685      0           00:03          16691
+2026-12-29T08:08:39.6936776Z 100  1.23M   0  1.23M   0      0 288.3k      0           00:04         288.3k
+2026-12-29T08:08:40.7587238Z 100  2.43M   0  2.43M   0      0 455.6k      0           00:05         455.7k
+2026-12-29T08:08:41.8182414Z 100  3.55M   0  3.55M   0      0 557.1k      0           00:06         697.3k
+2026-12-29T08:08:42.8932937Z 100  4.73M   0  4.73M   0      0 638.3k      0           00:07         918.3k
+2026-12-29T08:08:43.9488264Z 100  5.78M   0  5.78M   0      0 684.2k      0           00:08          1.07M
+2026-12-29T08:08:45.0048810Z 100  6.97M   0  6.97M   0      0 735.0k      0           00:09          1.07M
+2026-12-29T08:08:46.0895297Z 100  8.26M   0  8.26M   0      0 785.7k      0           00:10          1.09M
+2026-12-29T08:08:47.1411069Z 100  9.34M   0  9.34M   0      0 806.7k      0           00:11          1.08M
+2026-12-29T08:08:48.2006195Z 100 10.86M   0 10.86M   0      0 862.0k      0           00:12          1.15M
+2026-12-29T08:08:49.2539429Z 100 12.05M   0 12.05M   0      0 883.3k      0           00:13          1.17M
+2026-12-29T08:08:50.3119858Z 100 13.39M   0 13.39M   0      0 912.7k      0           00:15          1.20M
+2026-12-29T08:08:51.3867615Z 100 14.58M   0 14.58M   0      0 928.9k      0           00:16          1.19M
+2026-12-29T08:08:52.3616037Z 100 15.80M   0 15.80M   0      0 943.2k      0           00:17          1.21M
+2026-12-29T08:08:52.3616739Z 100 16.99M   0 16.99M   0      0 959.6k      0           00:18          1.21M
+2026-12-29T08:08:52.3617631Z 100 16.99M   0 16.99M   0      0 959.6k      0           00:18          1.21M
+2026-12-29T08:08:52.3619003Z 100 16.99M   0 16.99M   0      0 959.6k      0           00:18          1.21M
+2026-12-29T08:08:52.3638964Z + echo '33e9a2b7a064dce16ed1c5d1718a97ba  pace.zip'
+2026-12-29T08:08:52.3640026Z + md5sum -c
+2026-12-29T08:08:52.3940175Z pace.zip: OK
+2026-12-29T08:08:52.3945496Z + sha256sum pace.zip
+2026-12-29T08:08:52.3946335Z + tee evidence/pace-sha256.txt
+2026-12-29T08:08:52.4079260Z b6eef6c2ce1640309659e9d6fd32be5dc4c0e7812a7ccac8c8d1edda21bb71fe  pace.zip
+2026-12-29T08:08:52.4084708Z + python -
+2026-12-29T08:08:52.8990218Z Traceback (most recent call last):
+2026-12-29T08:08:52.8991128Z   File "<stdin>", line 18, in <module>
+2026-12-29T08:08:52.8992482Z AssertionError
+2026-12-29T08:08:52.9176272Z ##[error]Process completed with exit code 1.
+2026-12-29T08:08:52.9303514Z ##[group]Run actions/upload-artifact@v4
+2026-12-29T08:08:52.9303832Z with:
+2026-12-29T08:08:52.9304114Z   name: mis7-pace-census
+2026-12-29T08:08:52.9304355Z   path: evidence/
+2026-12-29T08:08:52.9304902Z   retention-days: 3
+2026-12-29T08:08:52.9305180Z   if-no-files-found: warn
+2026-12-29T08:08:52.9305730Z   compression-level: 6
+2026-12-29T08:08:52.9305964Z   overwrite: false
+2026-12-29T08:08:52.9306210Z   include-hidden-files: false
+2026-12-29T08:08:52.9306498Z ##[endgroup]
+2026-12-29T08:08:53.0506399Z (node:2005) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T08:08:53.0506987Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T08:08:53.0566155Z With the provided path, there will be 1 file uploaded
+2026-12-29T08:08:53.0567216Z Artifact name is valid!
+2026-12-29T08:08:53.0567655Z Root directory input is valid!
+2026-12-29T08:08:53.2398430Z Beginning upload of artifact content to blob storage
+2026-12-29T08:08:53.2522934Z (node:2005) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T08:08:53.2919893Z Uploaded bytes 211
+2026-12-29T08:08:53.3072763Z Finished uploading artifact content to blob storage!
+2026-12-29T08:08:53.3073464Z SHA256 digest of uploaded artifact zip is 7f59f46e29ef9d3e649bc44b4f11a03c14d1bbb86b4259e5bb70f5c8fe80bd70
+2026-12-29T08:08:53.3074268Z Finalizing artifact upload
+2026-12-29T08:08:53.6088813Z Artifact mis7-pace-census.zip successfully finalized. Artifact ID 18126319589
+2026-12-29T08:08:53.6089389Z Artifact mis7-pace-census has been successfully uploaded! Final size is 211 bytes. Artifact ID is 18126319589
+2026-12-29T08:08:53.6090095Z Artifact download URL: https://github.com/abdullahte100/RAD03-MIS7-recheck/actions/runs/52478788055/artifacts/18126319589
+2026-12-29T08:08:53.6232480Z Cleaning up orphan processes
+2026-12-29T08:08:53.6516358Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
