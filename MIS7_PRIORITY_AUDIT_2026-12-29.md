@@ -44,3 +44,11 @@
 - https://mlsanity.com/paper/1312.6260/ — نتيجة الفهرسة تعرض عشرة استشهادات حتى 17 ديسمبر 2026 (2022:3، 2023:1، 2024:2، 2025:1، 2026:3). فتح الصفحة أخفق، فلم تستخرج العناوين. https://researchr.org/publication/XiaoN13-4 يعرض صفر استشهادات؛ لا يدل على غيابها خارج تغطيته.
 - Huang, Xiao, Chen 2021: https://arxiv.org/abs/2108.12840 ؛ نسخة المؤتمر DOI 10.1007/978-3-030-89543-3_51، والنص https://www.researchgate.net/publication/354235420_Exact_algorithms_for_maximum_weighted_independent_set_on_sparse_graphs . دمجت هذه الإحالات كسجل دراسة واحد لأغراض الفحص. الملخص ومقاطع Lemmas 30–39 وخطوات التفرع المسترجعة: حد 1.1443 بذاكرة متعددة الحدود لمتوسط درجة لا يتجاوز 3، وليس لجميع MIS-7. لم يفحص النص كاملا ولم يثبت اتصال الاستشهاد المباشر بالمرجع المستهدف. لا استبعاد شامل لمبرهنة مكافئة.
 - لا قائمة استشهادات كاملة ولا إزالة تكرارات للشبكة. لا شهادة أولوية. لم تكرر تحقيقات Robson أو Schorr أو SEA 2021 أو OpenAlex. لم تعدل المخطوطة.
+
+## استكمال 06 — بحث مباشر عن المنافسات النظرية
+أربع استعلامات مباشرة حول maximum independent set / maximum degree seven / polynomial space / vertex cover / measure and conquer / branching bounds، مع سنوات 2013–2026. لم تستخدم واجهات الاستشهادات الفاشلة. النتائج الجديدة المفحوصة على مستوى الملخص:
+- Exact algorithms for restricted subset feedback vertex set in chordal and split graphs، https://www.sciencedirect.com/science/article/abs/pii/S0304397523006394 : الحد 1.1605 بذاكرة متعددة الحدود يخص R-SFVS على الرسوم الوترية والمنقسمة، وليس MIS-7. نتيجة MIS بمعلمة غطاء الحواف بالكليكات tau هي O*(2^tau)؛ لا يثبت الملخص حدا منافسا بدلالة n لجميع MIS-7. لا استبعاد كامل قبل قراءة النص.
+- Exact and heuristic solution approaches for the Generalized Independent Set Problem، DOI 10.1016/j.cor.2024.106561 : الملخص يقدم branch-and-bound ونتائج تجريبية، ولا يذكر حدا أسيا منافسا لأسوأ حالات MIS-7.
+- IPEC 2025، https://drops.dagstuhl.de/entities/volume/LIPIcs-volume-358 : ملخص بحث Maximum 2-Club على الرسوم الوترية يستعمل اختزالا إلى MIS العامة بحد 1.1996؛ ليس تحسينا لـ MIS-7.
+- ظهرت مجددا دراسة Gao وآخرين arXiv:2412.07685 والمصادر المرجعية السابقة؛ لم تعد مراجعتها في هذه الدورة.
+الحكم: لا منافس مباشر ظاهر في الملخصات الجديدة الثلاثة. لم تسترجع نصوصها الكاملة، ولا شبكة الاستشهادات؛ لا حسم للأولوية أو جدة C والزوجية. لم تعدل المخطوطة.
