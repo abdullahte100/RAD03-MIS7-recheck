@@ -1,0 +1,350 @@
+﻿2026-12-29T08:10:20.9832315Z Current runner version: '2.338.2'
+2026-12-29T08:10:20.9850421Z ##[group]Runner Image Provisioner
+2026-12-29T08:10:20.9851003Z Hosted Compute Agent
+2026-12-29T08:10:20.9851433Z Version: 20261207.648
+2026-12-29T08:10:20.9851849Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T08:10:20.9852314Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T08:10:20.9852751Z Worker ID: {baa975d2-6c61-4d6f-a658-bfcb7c5201e0}
+2026-12-29T08:10:20.9853188Z Region: centralus
+2026-12-29T08:10:20.9853607Z Cloud: Azure
+2026-12-29T08:10:20.9853941Z ##[endgroup]
+2026-12-29T08:10:20.9854763Z ##[group]Operating System
+2026-12-29T08:10:20.9855138Z Ubuntu
+2026-12-29T08:10:20.9855458Z 26.04.1
+2026-12-29T08:10:20.9855808Z LTS
+2026-12-29T08:10:20.9856156Z ##[endgroup]
+2026-12-29T08:10:20.9856476Z ##[group]Runner Image
+2026-12-29T08:10:20.9857047Z Image: ubuntu-26.04
+2026-12-29T08:10:20.9857395Z Version: 20261214.36.1
+2026-12-29T08:10:20.9858283Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T08:10:20.9859315Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T08:10:20.9859948Z ##[endgroup]
+2026-12-29T08:10:20.9860639Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T08:10:20.9861971Z Contents: read
+2026-12-29T08:10:20.9862318Z Metadata: read
+2026-12-29T08:10:20.9862703Z ##[endgroup]
+2026-12-29T08:10:20.9864271Z Secret source: Actions
+2026-12-29T08:10:20.9865140Z Cache mode: write
+2026-12-29T08:10:20.9865556Z Prepare workflow directory
+2026-12-29T08:10:21.0093908Z Prepare all required actions
+2026-12-29T08:10:21.0146221Z Getting action download info
+2026-12-29T08:10:21.3478075Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-29T08:10:21.5581076Z Complete job name: census
+2026-12-29T08:10:21.6188518Z ##[group]Run set -euxo pipefail
+2026-12-29T08:10:21.6188996Z [36;1mset -euxo pipefail[0m
+2026-12-29T08:10:21.6189322Z [36;1mmkdir -p evidence[0m
+2026-12-29T08:10:21.6189957Z [36;1mcurl -fL --retry 2 --max-time 180 https://zenodo.org/records/3368306/files/pace2019_track1_vc_exact_all.zip -o pace.zip[0m
+2026-12-29T08:10:21.6190673Z [36;1mecho '33e9a2b7a064dce16ed1c5d1718a97ba  pace.zip' | md5sum -c[0m
+2026-12-29T08:10:21.6191330Z [36;1mecho 'b6eef6c2ce1640309659e9d6fd32be5dc4c0e7812a7ccac8c8d1edda21bb71fe  pace.zip' | sha256sum -c[0m
+2026-12-29T08:10:21.6191952Z [36;1msha256sum pace.zip | tee evidence/pace-sha256.txt[0m
+2026-12-29T08:10:21.6192340Z [36;1mpython - <<'PY'[0m
+2026-12-29T08:10:21.6192658Z [36;1mimport zipfile,csv,collections[0m
+2026-12-29T08:10:21.6192996Z [36;1mrows=[][0m
+2026-12-29T08:10:21.6193300Z [36;1mwith zipfile.ZipFile('pace.zip') as z:[0m
+2026-12-29T08:10:21.6193669Z [36;1m    for name in z.namelist():[0m
+2026-12-29T08:10:21.6194079Z [36;1m        if not name.endswith(('.hgr','.gr')): continue[0m
+2026-12-29T08:10:21.6194459Z [36;1m        n=m=None[0m
+2026-12-29T08:10:21.6194753Z [36;1m        edges=set()[0m
+2026-12-29T08:10:21.6195057Z [36;1m        loops=set()[0m
+2026-12-29T08:10:21.6195376Z [36;1m        raw=duplicates=loop_rows=0[0m
+2026-12-29T08:10:21.6195780Z [36;1m        for line in z.read(name).decode().splitlines():[0m
+2026-12-29T08:10:21.6196172Z [36;1m            p=line.split()[0m
+2026-12-29T08:10:21.6196523Z [36;1m            if not p or p[0]=='c': continue[0m
+2026-12-29T08:10:21.6196887Z [36;1m            if p[0]=='p':[0m
+2026-12-29T08:10:21.6197286Z [36;1m                assert n is None and len(p)==4 and p[1]=='td',(name,p)[0m
+2026-12-29T08:10:21.6197716Z [36;1m                n,m=map(int,p[2:])[0m
+2026-12-29T08:10:21.6198054Z [36;1m            else:[0m
+2026-12-29T08:10:21.6198474Z [36;1m                assert len(p)==2,(name,p)[0m
+2026-12-29T08:10:21.6198831Z [36;1m                u,v=map(int,p)[0m
+2026-12-29T08:10:21.6199233Z [36;1m                assert n is not None and 1<=u<=n and 1<=v<=n,(name,p)[0m
+2026-12-29T08:10:21.6199643Z [36;1m                raw+=1[0m
+2026-12-29T08:10:21.6200169Z [36;1m                e=tuple(sorted((u,v)))[0m
+2026-12-29T08:10:21.6200532Z [36;1m                duplicates+=e in edges[0m
+2026-12-29T08:10:21.6200875Z [36;1m                edges.add(e)[0m
+2026-12-29T08:10:21.6201195Z [36;1m                if u==v:[0m
+2026-12-29T08:10:21.6201610Z [36;1m                    loops.add(u)[0m
+2026-12-29T08:10:21.6201947Z [36;1m                    loop_rows+=1[0m
+2026-12-29T08:10:21.6202329Z [36;1m        assert n is not None and raw==m,(name,n,m,raw)[0m
+2026-12-29T08:10:21.6203094Z [36;1m        simple=[(u,v) for u,v in edges if u not in loops and v not in loops][0m
+2026-12-29T08:10:21.6203674Z [36;1m        d=collections.Counter(x for e in simple for x in e)[0m
+2026-12-29T08:10:21.6204170Z [36;1m        delta=max(d.values(),default=0)[0m
+2026-12-29T08:10:21.6204951Z [36;1m        rows.append((name,n,m,raw,duplicates,loop_rows,len(loops),n-len(loops),len(simple),delta,delta<=7,delta<=7 and not loops and not duplicates))[0m
+2026-12-29T08:10:21.6205643Z [36;1massert len(rows)==200,len(rows)[0m
+2026-12-29T08:10:21.6206026Z [36;1mwith open('evidence/pace-census.csv','w') as f:[0m
+2026-12-29T08:10:21.6206858Z [36;1m    w=csv.writer(f);w.writerow(['file','n','m','raw','duplicates','loop_rows','forced_out','normalized_n','normalized_m','max_degree','eligible_normalized','eligible_original']);w.writerows(rows)[0m
+2026-12-29T08:10:21.6207692Z [36;1mprint(open('evidence/pace-census.csv').read())[0m
+2026-12-29T08:10:21.6208421Z [36;1mprint('PACE_COUNT',len(rows),'MIS7_COUNT',sum(r[-2] for r in rows),'ORIGINAL',sum(r[-1] for r in rows))[0m
+2026-12-29T08:10:21.6209007Z [36;1mPY[0m
+2026-12-29T08:10:21.6243840Z shell: /usr/bin/bash -e {0}
+2026-12-29T08:10:21.6244269Z ##[endgroup]
+2026-12-29T08:10:21.6347938Z + mkdir -p evidence
+2026-12-29T08:10:21.6368007Z + curl -fL --retry 2 --max-time 180 https://zenodo.org/records/3368306/files/pace2019_track1_vc_exact_all.zip -o pace.zip
+2026-12-29T08:10:21.6455541Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-29T08:10:21.6456587Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-29T08:10:21.6459603Z 
+2026-12-29T08:10:23.1079581Z   0      0   0      0   0      0      0      0                              0
+2026-12-29T08:10:24.1089470Z   0      0   0      0   0      0      0      0           00:01              0
+2026-12-29T08:10:25.1100088Z   0      0   0      0   0      0      0      0           00:02              0
+2026-12-29T08:10:26.1112825Z   0      0   0      0   0      0      0      0           00:03              0
+2026-12-29T08:10:27.1361465Z   0      0   0      0   0      0      0      0           00:04              0
+2026-12-29T08:10:28.1885732Z 100  39619   0  39619   0      0   7215      0           00:05           7216
+2026-12-29T08:10:29.2435440Z 100 744.6k   0 744.6k   0      0 113.7k      0           00:06         146.5k
+2026-12-29T08:10:30.3014039Z 100  1.61M   0  1.61M   0      0 217.5k      0           00:07         322.0k
+2026-12-29T08:10:31.3548246Z 100  2.59M   0  2.59M   0      0 307.0k      0           00:08         512.0k
+2026-12-29T08:10:32.4121836Z 100  3.48M   0  3.48M   0      0 367.3k      0           00:09         680.2k
+2026-12-29T08:10:33.4806673Z 100  4.32M   0  4.32M   0      0 411.2k      0           00:10         831.8k
+2026-12-29T08:10:34.5367726Z 100  5.16M   0  5.16M   0      0 446.8k      0           00:11         858.4k
+2026-12-29T08:10:36.2465383Z 100  6.09M   0  6.09M   0      0 484.4k      0           00:12         867.3k
+2026-12-29T08:10:37.3124396Z 100  7.00M   0  7.00M   0      0 491.1k      0           00:14         759.0k
+2026-12-29T08:10:38.3718802Z 100  7.73M   0  7.73M   0      0 505.5k      0           00:15         730.7k
+2026-12-29T08:10:39.4352087Z 100  8.59M   0  8.59M   0      0 525.9k      0           00:16         733.1k
+2026-12-29T08:10:40.4942778Z 100  9.60M   0  9.60M   0      0 552.7k      0           00:17         763.3k
+2026-12-29T08:10:41.5621375Z 100 10.47M   0 10.47M   0      0 569.0k      0           00:18         752.1k
+2026-12-29T08:10:42.6209139Z 100 11.43M   0 11.43M   0      0 588.1k      0           00:19         854.7k
+2026-12-29T08:10:43.6825426Z 100 12.62M   0 12.62M   0      0 616.2k      0           00:20         942.9k
+2026-12-29T08:10:44.8346204Z 100 13.71M   0 13.71M   0      0 637.1k      0           00:22         987.6k
+2026-12-29T08:10:45.8872337Z 100 14.26M   0 14.26M   0      0 629.7k      0           00:23         883.3k
+2026-12-29T08:10:46.9665839Z 100 15.14M   0 15.14M   0      0 639.5k      0           00:24         886.2k
+2026-12-29T08:10:47.7575164Z 100 16.29M   0 16.29M   0      0 659.0k      0           00:25         920.4k
+2026-12-29T08:10:47.7575637Z 100 16.99M   0 16.99M   0      0 666.3k      0           00:26         920.4k
+2026-12-29T08:10:47.7576040Z 100 16.99M   0 16.99M   0      0 666.3k      0           00:26         920.4k
+2026-12-29T08:10:47.7577989Z 100 16.99M   0 16.99M   0      0 666.3k      0           00:26         920.4k
+2026-12-29T08:10:47.7600505Z + echo '33e9a2b7a064dce16ed1c5d1718a97ba  pace.zip'
+2026-12-29T08:10:47.7601108Z + md5sum -c
+2026-12-29T08:10:47.7892290Z pace.zip: OK
+2026-12-29T08:10:47.7899707Z + echo 'b6eef6c2ce1640309659e9d6fd32be5dc4c0e7812a7ccac8c8d1edda21bb71fe  pace.zip'
+2026-12-29T08:10:47.7900396Z + sha256sum -c
+2026-12-29T08:10:47.8030133Z pace.zip: OK
+2026-12-29T08:10:47.8036340Z + sha256sum pace.zip
+2026-12-29T08:10:47.8036949Z + tee evidence/pace-sha256.txt
+2026-12-29T08:10:47.8156078Z b6eef6c2ce1640309659e9d6fd32be5dc4c0e7812a7ccac8c8d1edda21bb71fe  pace.zip
+2026-12-29T08:10:47.8164722Z + python -
+2026-12-29T08:10:55.7809533Z file,n,m,raw,duplicates,loop_rows,forced_out,normalized_n,normalized_m,max_degree,eligible_normalized,eligible_original
+2026-12-29T08:10:55.7810692Z pace2019_track1_vc_exact_all/vc-exact_098.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7811212Z pace2019_track1_vc_exact_all/vc-exact_189.gr,7400,13600,13600,0,0,0,7400,13600,20,False,False
+2026-12-29T08:10:55.7811715Z pace2019_track1_vc_exact_all/vc-exact_199.gr,1534,126163,126163,0,0,0,1534,126163,265,False,False
+2026-12-29T08:10:55.7812202Z pace2019_track1_vc_exact_all/vc-exact_088.gr,26300,41500,41500,0,0,0,26300,41500,31,False,False
+2026-12-29T08:10:55.7812666Z pace2019_track1_vc_exact_all/vc-exact_099.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7813141Z pace2019_track1_vc_exact_all/vc-exact_188.gr,6660,12240,12240,0,0,0,6660,12240,21,False,False
+2026-12-29T08:10:55.7813635Z pace2019_track1_vc_exact_all/vc-exact_198.gr,1150,80072,80072,0,0,0,1150,80072,208,False,False
+2026-12-29T08:10:55.7814125Z pace2019_track1_vc_exact_all/vc-exact_089.gr,57316,77978,77978,0,0,0,57316,77978,12,False,False
+2026-12-29T08:10:55.7814626Z pace2019_track1_vc_exact_all/vc-exact_115.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7815118Z pace2019_track1_vc_exact_all/vc-exact_055.gr,200,958,958,20,0,0,200,938,21,False,False
+2026-12-29T08:10:55.7815793Z pace2019_track1_vc_exact_all/vc-exact_144.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7816306Z pace2019_track1_vc_exact_all/vc-exact_004.gr,8114,26013,26013,0,0,0,8114,26013,102,False,False
+2026-12-29T08:10:55.7816865Z pace2019_track1_vc_exact_all/vc-exact_030.gr,62853,79557,79557,29981,0,0,62853,49576,36239,False,False
+2026-12-29T08:10:55.7817412Z pace2019_track1_vc_exact_all/vc-exact_170.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7817908Z pace2019_track1_vc_exact_all/vc-exact_061.gr,200,952,952,21,0,0,200,931,17,False,False
+2026-12-29T08:10:55.7818628Z pace2019_track1_vc_exact_all/vc-exact_121.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7819149Z pace2019_track1_vc_exact_all/vc-exact_092.gr,450,17794,17794,0,0,0,450,17794,128,False,False
+2026-12-29T08:10:55.7819683Z pace2019_track1_vc_exact_all/vc-exact_183.gr,72420,118362,118362,0,0,0,72420,118362,67,False,False
+2026-12-29T08:10:55.7820209Z pace2019_track1_vc_exact_all/vc-exact_193.gr,7030,12920,12920,0,0,0,7030,12920,21,False,False
+2026-12-29T08:10:55.7820948Z pace2019_track1_vc_exact_all/vc-exact_082.gr,200,978,978,24,0,0,200,954,18,False,False
+2026-12-29T08:10:55.7821430Z pace2019_track1_vc_exact_all/vc-exact_131.gr,2980,5360,5360,0,0,0,2980,5360,15,False,False
+2026-12-29T08:10:55.7821914Z pace2019_track1_vc_exact_all/vc-exact_071.gr,200,984,984,32,0,0,200,952,18,False,False
+2026-12-29T08:10:55.7822396Z pace2019_track1_vc_exact_all/vc-exact_160.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7822917Z pace2019_track1_vc_exact_all/vc-exact_020.gr,57287,71155,71155,25456,0,0,57287,45699,34052,False,False
+2026-12-29T08:10:55.7823467Z pace2019_track1_vc_exact_all/vc-exact_014.gr,25123,31552,31552,11540,0,0,25123,20012,14902,False,False
+2026-12-29T08:10:55.7824016Z pace2019_track1_vc_exact_all/vc-exact_154.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7824525Z pace2019_track1_vc_exact_all/vc-exact_045.gr,200,1044,1044,24,0,0,200,1020,24,False,False
+2026-12-29T08:10:55.7825060Z pace2019_track1_vc_exact_all/vc-exact_105.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7825653Z pace2019_track1_vc_exact_all/vc-exact_065.gr,200,1037,1037,26,0,0,200,1011,18,False,False
+2026-12-29T08:10:55.7826221Z pace2019_track1_vc_exact_all/vc-exact_125.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7826767Z pace2019_track1_vc_exact_all/vc-exact_034.gr,1490,2680,2680,0,0,0,1490,2680,14,False,False
+2026-12-29T08:10:55.7827289Z pace2019_track1_vc_exact_all/vc-exact_174.gr,2980,5360,5360,0,0,0,2980,5360,17,False,False
+2026-12-29T08:10:55.7827795Z pace2019_track1_vc_exact_all/vc-exact_187.gr,4227,7734,7734,0,0,0,4227,7734,18,False,False
+2026-12-29T08:10:55.7828704Z pace2019_track1_vc_exact_all/vc-exact_096.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7829236Z pace2019_track1_vc_exact_all/vc-exact_140.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7829764Z pace2019_track1_vc_exact_all/vc-exact_111.gr,450,17831,17831,0,0,0,450,17831,110,False,False
+2026-12-29T08:10:55.7830282Z pace2019_track1_vc_exact_all/vc-exact_051.gr,200,1135,1135,37,0,0,200,1098,24,False,False
+2026-12-29T08:10:55.7830794Z pace2019_track1_vc_exact_all/vc-exact_041.gr,200,1040,1040,17,0,0,200,1023,22,False,False
+2026-12-29T08:10:55.7831315Z pace2019_track1_vc_exact_all/vc-exact_101.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7831832Z pace2019_track1_vc_exact_all/vc-exact_010.gr,199,774,774,16,0,0,199,758,14,False,False
+2026-12-29T08:10:55.7832338Z pace2019_track1_vc_exact_all/vc-exact_150.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7832864Z pace2019_track1_vc_exact_all/vc-exact_086.gr,26300,41500,41500,0,0,0,26300,41500,31,False,False
+2026-12-29T08:10:55.7833416Z pace2019_track1_vc_exact_all/vc-exact_197.gr,1534,127011,127011,0,0,0,1534,127011,274,False,False
+2026-12-29T08:10:55.7833949Z pace2019_track1_vc_exact_all/vc-exact_164.gr,29296,46040,46040,0,0,0,29296,46040,53,False,False
+2026-12-29T08:10:55.7834478Z pace2019_track1_vc_exact_all/vc-exact_024.gr,7620,47293,47293,0,0,0,7620,47293,51,False,False
+2026-12-29T08:10:55.7834979Z pace2019_track1_vc_exact_all/vc-exact_135.gr,26300,41500,41500,0,0,0,26300,41500,31,False,False
+2026-12-29T08:10:55.7835475Z pace2019_track1_vc_exact_all/vc-exact_075.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7835992Z pace2019_track1_vc_exact_all/vc-exact_064.gr,200,1071,1071,29,0,0,200,1042,19,False,False
+2026-12-29T08:10:55.7836518Z pace2019_track1_vc_exact_all/vc-exact_124.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7837032Z pace2019_track1_vc_exact_all/vc-exact_035.gr,200,884,884,20,0,0,200,864,18,False,False
+2026-12-29T08:10:55.7837538Z pace2019_track1_vc_exact_all/vc-exact_175.gr,3523,6446,6446,0,0,0,3523,6446,17,False,False
+2026-12-29T08:10:55.7838062Z pace2019_track1_vc_exact_all/vc-exact_186.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7839641Z pace2019_track1_vc_exact_all/vc-exact_097.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7840165Z pace2019_track1_vc_exact_all/vc-exact_141.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7840689Z pace2019_track1_vc_exact_all/vc-exact_001.gr,6160,40207,40207,0,0,0,6160,40207,74,False,False
+2026-12-29T08:10:55.7841228Z pace2019_track1_vc_exact_all/vc-exact_110.gr,98128,161357,161357,0,0,0,98128,161357,65,False,False
+2026-12-29T08:10:55.7841761Z pace2019_track1_vc_exact_all/vc-exact_050.gr,200,1048,1048,23,0,0,200,1025,21,False,False
+2026-12-29T08:10:55.7842255Z pace2019_track1_vc_exact_all/vc-exact_040.gr,210,625,625,0,0,0,210,625,6,True,True
+2026-12-29T08:10:55.7842782Z pace2019_track1_vc_exact_all/vc-exact_100.gr,26300,41500,41500,0,0,0,26300,41500,31,False,False
+2026-12-29T08:10:55.7843324Z pace2019_track1_vc_exact_all/vc-exact_011.gr,9877,25973,25973,0,0,0,9877,25973,65,False,False
+2026-12-29T08:10:55.7843866Z pace2019_track1_vc_exact_all/vc-exact_151.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7844413Z pace2019_track1_vc_exact_all/vc-exact_087.gr,13590,21240,21240,0,0,0,13590,21240,21,False,False
+2026-12-29T08:10:55.7844948Z pace2019_track1_vc_exact_all/vc-exact_196.gr,1534,126082,126082,0,0,0,1534,126082,258,False,False
+2026-12-29T08:10:55.7845484Z pace2019_track1_vc_exact_all/vc-exact_165.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7846062Z pace2019_track1_vc_exact_all/vc-exact_025.gr,23194,28221,28221,9926,0,0,23194,18295,13397,False,False
+2026-12-29T08:10:55.7846664Z pace2019_track1_vc_exact_all/vc-exact_134.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7847188Z pace2019_track1_vc_exact_all/vc-exact_074.gr,200,820,820,15,0,0,200,805,16,False,False
+2026-12-29T08:10:55.7847919Z pace2019_track1_vc_exact_all/vc-exact_114.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7848620Z pace2019_track1_vc_exact_all/vc-exact_054.gr,200,985,985,24,0,0,200,961,18,False,False
+2026-12-29T08:10:55.7849141Z pace2019_track1_vc_exact_all/vc-exact_145.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7849655Z pace2019_track1_vc_exact_all/vc-exact_005.gr,200,819,819,21,0,0,200,798,15,False,False
+2026-12-29T08:10:55.7850144Z pace2019_track1_vc_exact_all/vc-exact_031.gr,200,813,813,0,0,0,200,813,13,False,False
+2026-12-29T08:10:55.7850648Z pace2019_track1_vc_exact_all/vc-exact_171.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7851171Z pace2019_track1_vc_exact_all/vc-exact_060.gr,200,1147,1147,29,0,0,200,1118,22,False,False
+2026-12-29T08:10:55.7851697Z pace2019_track1_vc_exact_all/vc-exact_120.gr,70144,116378,116378,0,0,0,70144,116378,71,False,False
+2026-12-29T08:10:55.7852236Z pace2019_track1_vc_exact_all/vc-exact_093.gr,200,1207,1207,45,0,0,200,1162,24,False,False
+2026-12-29T08:10:55.7852758Z pace2019_track1_vc_exact_all/vc-exact_182.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7853328Z pace2019_track1_vc_exact_all/vc-exact_192.gr,2980,5360,5360,0,0,0,2980,5360,16,False,False
+2026-12-29T08:10:55.7853829Z pace2019_track1_vc_exact_all/vc-exact_083.gr,200,1215,1215,43,0,0,200,1172,20,False,False
+2026-12-29T08:10:55.7854364Z pace2019_track1_vc_exact_all/vc-exact_130.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7854877Z pace2019_track1_vc_exact_all/vc-exact_070.gr,200,887,887,27,0,0,200,860,19,False,False
+2026-12-29T08:10:55.7855403Z pace2019_track1_vc_exact_all/vc-exact_161.gr,138141,227241,227241,0,0,0,138141,227241,65,False,False
+2026-12-29T08:10:55.7855971Z pace2019_track1_vc_exact_all/vc-exact_021.gr,24765,30242,30242,10587,0,0,24765,19655,14546,False,False
+2026-12-29T08:10:55.7856548Z pace2019_track1_vc_exact_all/vc-exact_015.gr,53610,65952,65952,23012,0,0,53610,42940,32271,False,False
+2026-12-29T08:10:55.7857099Z pace2019_track1_vc_exact_all/vc-exact_155.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7857617Z pace2019_track1_vc_exact_all/vc-exact_044.gr,200,1186,1186,39,0,0,200,1147,23,False,False
+2026-12-29T08:10:55.7858506Z pace2019_track1_vc_exact_all/vc-exact_104.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7859043Z pace2019_track1_vc_exact_all/vc-exact_094.gr,5960,10720,10720,0,0,0,5960,10720,17,False,False
+2026-12-29T08:10:55.7859566Z pace2019_track1_vc_exact_all/vc-exact_185.gr,3523,6446,6446,0,0,0,3523,6446,19,False,False
+2026-12-29T08:10:55.7860081Z pace2019_track1_vc_exact_all/vc-exact_036.gr,26300,41500,41500,0,0,0,26300,41500,33,False,False
+2026-12-29T08:10:55.7860610Z pace2019_track1_vc_exact_all/vc-exact_176.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7861132Z pace2019_track1_vc_exact_all/vc-exact_067.gr,200,1201,1201,27,0,0,200,1174,23,False,False
+2026-12-29T08:10:55.7861646Z pace2019_track1_vc_exact_all/vc-exact_127.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7862167Z pace2019_track1_vc_exact_all/vc-exact_113.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7862708Z pace2019_track1_vc_exact_all/vc-exact_053.gr,200,1062,1062,36,0,0,200,1026,21,False,False
+2026-12-29T08:10:55.7863204Z pace2019_track1_vc_exact_all/vc-exact_142.gr,2980,5360,5360,0,0,0,2980,5360,17,False,False
+2026-12-29T08:10:55.7863754Z pace2019_track1_vc_exact_all/vc-exact_002.gr,51795,63334,63334,22081,0,0,51795,41253,30649,False,False
+2026-12-29T08:10:55.7864342Z pace2019_track1_vc_exact_all/vc-exact_012.gr,53444,68044,68044,25518,0,0,53444,42526,31609,False,False
+2026-12-29T08:10:55.7864894Z pace2019_track1_vc_exact_all/vc-exact_152.gr,13590,21240,21240,0,0,0,13590,21240,21,False,False
+2026-12-29T08:10:55.7865404Z pace2019_track1_vc_exact_all/vc-exact_043.gr,200,841,841,0,0,0,200,841,15,False,False
+2026-12-29T08:10:55.7866106Z pace2019_track1_vc_exact_all/vc-exact_103.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7866636Z pace2019_track1_vc_exact_all/vc-exact_137.gr,26300,41500,41500,0,0,0,26300,41500,31,False,False
+2026-12-29T08:10:55.7867159Z pace2019_track1_vc_exact_all/vc-exact_077.gr,200,988,988,27,0,0,200,961,18,False,False
+2026-12-29T08:10:55.7867660Z pace2019_track1_vc_exact_all/vc-exact_166.gr,3278,5896,5896,0,0,0,3278,5896,16,False,False
+2026-12-29T08:10:55.7868175Z pace2019_track1_vc_exact_all/vc-exact_026.gr,6140,36767,36767,0,0,0,6140,36767,64,False,False
+2026-12-29T08:10:55.7868869Z pace2019_track1_vc_exact_all/vc-exact_195.gr,1150,81068,81068,0,0,0,1150,81068,204,False,False
+2026-12-29T08:10:55.7869380Z pace2019_track1_vc_exact_all/vc-exact_084.gr,13590,21240,21240,0,0,0,13590,21240,21,False,False
+2026-12-29T08:10:55.7869916Z pace2019_track1_vc_exact_all/vc-exact_146.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7870446Z pace2019_track1_vc_exact_all/vc-exact_006.gr,200,751,751,18,0,0,200,733,15,False,False
+2026-12-29T08:10:55.7870956Z pace2019_track1_vc_exact_all/vc-exact_117.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7871536Z pace2019_track1_vc_exact_all/vc-exact_057.gr,200,1200,1200,40,0,0,200,1160,20,False,False
+2026-12-29T08:10:55.7872057Z pace2019_track1_vc_exact_all/vc-exact_181.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7872585Z pace2019_track1_vc_exact_all/vc-exact_090.gr,11349,17739,17739,0,0,0,11349,17739,21,False,False
+2026-12-29T08:10:55.7873100Z pace2019_track1_vc_exact_all/vc-exact_063.gr,200,1040,1040,29,0,0,200,1011,20,False,False
+2026-12-29T08:10:55.7873613Z pace2019_track1_vc_exact_all/vc-exact_123.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7874123Z pace2019_track1_vc_exact_all/vc-exact_032.gr,1490,2680,2680,0,0,0,1490,2680,15,False,False
+2026-12-29T08:10:55.7874626Z pace2019_track1_vc_exact_all/vc-exact_172.gr,4025,7435,7435,0,0,0,4025,7435,11,False,False
+2026-12-29T08:10:55.7875162Z pace2019_track1_vc_exact_all/vc-exact_162.gr,50635,83075,83075,0,0,0,50635,83075,65,False,False
+2026-12-29T08:10:55.7875705Z pace2019_track1_vc_exact_all/vc-exact_022.gr,12589,33129,33129,13354,0,0,12589,19775,26,False,False
+2026-12-29T08:10:55.7876448Z pace2019_track1_vc_exact_all/vc-exact_133.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7876960Z pace2019_track1_vc_exact_all/vc-exact_073.gr,200,1107,1107,29,0,0,200,1078,21,False,False
+2026-12-29T08:10:55.7877479Z pace2019_track1_vc_exact_all/vc-exact_080.gr,26300,41500,41500,0,0,0,26300,41500,31,False,False
+2026-12-29T08:10:55.7878041Z pace2019_track1_vc_exact_all/vc-exact_200.gr,1150,80258,80258,0,0,0,1150,80258,208,False,False
+2026-12-29T08:10:55.7878751Z pace2019_track1_vc_exact_all/vc-exact_191.gr,4579,8378,8378,0,0,0,4579,8378,19,False,False
+2026-12-29T08:10:55.7879276Z pace2019_track1_vc_exact_all/vc-exact_047.gr,200,1120,1120,27,0,0,200,1093,21,False,False
+2026-12-29T08:10:55.7879805Z pace2019_track1_vc_exact_all/vc-exact_107.gr,13590,21240,21240,0,0,0,13590,21240,21,False,False
+2026-12-29T08:10:55.7880309Z pace2019_track1_vc_exact_all/vc-exact_016.gr,153,802,802,0,0,0,153,802,12,False,False
+2026-12-29T08:10:55.7880811Z pace2019_track1_vc_exact_all/vc-exact_156.gr,450,17809,17809,0,0,0,450,17809,122,False,False
+2026-12-29T08:10:55.7881327Z pace2019_track1_vc_exact_all/vc-exact_147.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7881831Z pace2019_track1_vc_exact_all/vc-exact_007.gr,8794,10130,10130,9,0,0,8794,10121,11,False,False
+2026-12-29T08:10:55.7882360Z pace2019_track1_vc_exact_all/vc-exact_116.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7882884Z pace2019_track1_vc_exact_all/vc-exact_056.gr,200,1117,1117,28,0,0,200,1089,20,False,False
+2026-12-29T08:10:55.7883398Z pace2019_track1_vc_exact_all/vc-exact_180.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7884110Z pace2019_track1_vc_exact_all/vc-exact_091.gr,200,1196,1196,33,0,0,200,1163,22,False,False
+2026-12-29T08:10:55.7884619Z pace2019_track1_vc_exact_all/vc-exact_062.gr,199,1164,1164,36,0,0,199,1128,24,False,False
+2026-12-29T08:10:55.7885141Z pace2019_track1_vc_exact_all/vc-exact_122.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7885677Z pace2019_track1_vc_exact_all/vc-exact_033.gr,4410,6885,6885,0,0,0,4410,6885,21,False,False
+2026-12-29T08:10:55.7886199Z pace2019_track1_vc_exact_all/vc-exact_173.gr,56860,77264,77264,0,0,0,56860,77264,13,False,False
+2026-12-29T08:10:55.7886732Z pace2019_track1_vc_exact_all/vc-exact_163.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7887267Z pace2019_track1_vc_exact_all/vc-exact_023.gr,27717,133665,133665,0,0,0,27717,133665,51,False,False
+2026-12-29T08:10:55.7887805Z pace2019_track1_vc_exact_all/vc-exact_132.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7888500Z pace2019_track1_vc_exact_all/vc-exact_072.gr,200,1204,1204,37,0,0,200,1167,25,False,False
+2026-12-29T08:10:55.7889005Z pace2019_track1_vc_exact_all/vc-exact_081.gr,199,1124,1124,33,0,0,199,1091,20,False,False
+2026-12-29T08:10:55.7889517Z pace2019_track1_vc_exact_all/vc-exact_190.gr,3875,7090,7090,0,0,0,3875,7090,21,False,False
+2026-12-29T08:10:55.7890026Z pace2019_track1_vc_exact_all/vc-exact_046.gr,200,812,812,0,0,0,200,812,15,False,False
+2026-12-29T08:10:55.7890518Z pace2019_track1_vc_exact_all/vc-exact_106.gr,2980,5360,5360,0,0,0,2980,5360,16,False,False
+2026-12-29T08:10:55.7891056Z pace2019_track1_vc_exact_all/vc-exact_017.gr,23541,51747,51747,17514,0,0,23541,34233,44,False,False
+2026-12-29T08:10:55.7891573Z pace2019_track1_vc_exact_all/vc-exact_157.gr,2980,5360,5360,0,0,0,2980,5360,16,False,False
+2026-12-29T08:10:55.7892082Z pace2019_track1_vc_exact_all/vc-exact_095.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7892586Z pace2019_track1_vc_exact_all/vc-exact_184.gr,6290,11560,11560,0,0,0,6290,11560,19,False,False
+2026-12-29T08:10:55.7893088Z pace2019_track1_vc_exact_all/vc-exact_037.gr,198,824,824,16,0,0,198,808,16,False,False
+2026-12-29T08:10:55.7893575Z pace2019_track1_vc_exact_all/vc-exact_177.gr,5066,9112,9112,0,0,0,5066,9112,16,False,False
+2026-12-29T08:10:55.7894266Z pace2019_track1_vc_exact_all/vc-exact_066.gr,200,884,884,18,0,0,200,866,19,False,False
+2026-12-29T08:10:55.7894780Z pace2019_track1_vc_exact_all/vc-exact_126.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7895303Z pace2019_track1_vc_exact_all/vc-exact_112.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7895811Z pace2019_track1_vc_exact_all/vc-exact_052.gr,200,1019,1019,27,0,0,200,992,18,False,False
+2026-12-29T08:10:55.7896322Z pace2019_track1_vc_exact_all/vc-exact_143.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7896871Z pace2019_track1_vc_exact_all/vc-exact_003.gr,60541,74220,74220,25802,0,0,60541,48418,36229,False,False
+2026-12-29T08:10:55.7897441Z pace2019_track1_vc_exact_all/vc-exact_013.gr,45307,55440,55440,18743,0,0,45307,36697,28088,False,False
+2026-12-29T08:10:55.7897965Z pace2019_track1_vc_exact_all/vc-exact_153.gr,29076,45570,45570,0,0,0,29076,45570,91,False,False
+2026-12-29T08:10:55.7898641Z pace2019_track1_vc_exact_all/vc-exact_042.gr,200,974,974,22,0,0,200,952,19,False,False
+2026-12-29T08:10:55.7899699Z pace2019_track1_vc_exact_all/vc-exact_102.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7900217Z pace2019_track1_vc_exact_all/vc-exact_136.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7900740Z pace2019_track1_vc_exact_all/vc-exact_076.gr,26300,41500,41500,0,0,0,26300,41500,41,False,False
+2026-12-29T08:10:55.7901256Z pace2019_track1_vc_exact_all/vc-exact_167.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7901794Z pace2019_track1_vc_exact_all/vc-exact_027.gr,65866,81245,81245,28810,0,0,65866,52435,39005,False,False
+2026-12-29T08:10:55.7902326Z pace2019_track1_vc_exact_all/vc-exact_194.gr,1150,80851,80851,0,0,0,1150,80851,227,False,False
+2026-12-29T08:10:55.7903047Z pace2019_track1_vc_exact_all/vc-exact_085.gr,11470,17408,17408,0,0,0,11470,17408,36,False,False
+2026-12-29T08:10:55.7903574Z pace2019_track1_vc_exact_all/vc-exact_119.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7904085Z pace2019_track1_vc_exact_all/vc-exact_059.gr,200,988,988,27,0,0,200,961,18,False,False
+2026-12-29T08:10:55.7904591Z pace2019_track1_vc_exact_all/vc-exact_148.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7905104Z pace2019_track1_vc_exact_all/vc-exact_008.gr,7537,72833,72833,0,0,0,7537,72833,76,False,False
+2026-12-29T08:10:55.7905642Z pace2019_track1_vc_exact_all/vc-exact_018.gr,49212,63601,63601,24538,0,0,49212,39063,28863,False,False
+2026-12-29T08:10:55.7906212Z pace2019_track1_vc_exact_all/vc-exact_158.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7906717Z pace2019_track1_vc_exact_all/vc-exact_049.gr,200,957,957,24,0,0,200,933,19,False,False
+2026-12-29T08:10:55.7907241Z pace2019_track1_vc_exact_all/vc-exact_109.gr,66992,90970,90970,0,0,0,66992,90970,13,False,False
+2026-12-29T08:10:55.7907761Z pace2019_track1_vc_exact_all/vc-exact_069.gr,200,1120,1120,37,0,0,200,1083,19,False,False
+2026-12-29T08:10:55.7908461Z pace2019_track1_vc_exact_all/vc-exact_129.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7908995Z pace2019_track1_vc_exact_all/vc-exact_038.gr,786,14024,14024,0,0,0,786,14024,136,False,False
+2026-12-29T08:10:55.7909517Z pace2019_track1_vc_exact_all/vc-exact_178.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7910044Z pace2019_track1_vc_exact_all/vc-exact_168.gr,2980,5360,5360,0,0,0,2980,5360,18,False,False
+2026-12-29T08:10:55.7910593Z pace2019_track1_vc_exact_all/vc-exact_028.gr,54991,67000,67000,23220,0,0,54991,43780,32570,False,False
+2026-12-29T08:10:55.7911154Z pace2019_track1_vc_exact_all/vc-exact_139.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7911688Z pace2019_track1_vc_exact_all/vc-exact_079.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7912195Z pace2019_track1_vc_exact_all/vc-exact_068.gr,200,983,983,22,0,0,200,961,20,False,False
+2026-12-29T08:10:55.7912684Z pace2019_track1_vc_exact_all/vc-exact_128.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7913403Z pace2019_track1_vc_exact_all/vc-exact_039.gr,6795,10620,10620,0,0,0,6795,10620,21,False,False
+2026-12-29T08:10:55.7913911Z pace2019_track1_vc_exact_all/vc-exact_179.gr,15783,24663,24663,0,0,0,15783,24663,21,False,False
+2026-12-29T08:10:55.7914418Z pace2019_track1_vc_exact_all/vc-exact_169.gr,4768,8576,8576,0,0,0,4768,8576,17,False,False
+2026-12-29T08:10:55.7914973Z pace2019_track1_vc_exact_all/vc-exact_029.gr,13431,21999,21999,5765,0,0,13431,16234,18,False,False
+2026-12-29T08:10:55.7915532Z pace2019_track1_vc_exact_all/vc-exact_138.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7916058Z pace2019_track1_vc_exact_all/vc-exact_078.gr,11349,17739,17739,0,0,0,11349,17739,21,False,False
+2026-12-29T08:10:55.7916624Z pace2019_track1_vc_exact_all/vc-exact_118.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7917147Z pace2019_track1_vc_exact_all/vc-exact_058.gr,200,1202,1202,31,0,0,200,1171,24,False,False
+2026-12-29T08:10:55.7917972Z pace2019_track1_vc_exact_all/vc-exact_149.gr,26300,41500,41500,0,0,0,26300,41500,27,False,False
+2026-12-29T08:10:55.7918850Z pace2019_track1_vc_exact_all/vc-exact_009.gr,38452,174645,174645,0,0,0,38452,174645,51,False,False
+2026-12-29T08:10:55.7919373Z pace2019_track1_vc_exact_all/vc-exact_019.gr,200,884,884,22,0,0,200,862,19,False,False
+2026-12-29T08:10:55.7920133Z pace2019_track1_vc_exact_all/vc-exact_159.gr,18096,28281,28281,0,0,0,18096,28281,21,False,False
+2026-12-29T08:10:55.7920672Z pace2019_track1_vc_exact_all/vc-exact_048.gr,200,1052,1052,27,0,0,200,1025,21,False,False
+2026-12-29T08:10:55.7921225Z pace2019_track1_vc_exact_all/vc-exact_108.gr,26300,41500,41500,0,0,0,26300,41500,29,False,False
+2026-12-29T08:10:55.7921568Z 
+2026-12-29T08:10:55.7921886Z PACE_COUNT 200 MIS7_COUNT 1 ORIGINAL 1
+2026-12-29T08:10:55.8075569Z ##[group]Run actions/upload-artifact@v4
+2026-12-29T08:10:55.8075766Z with:
+2026-12-29T08:10:55.8075916Z   name: mis7-pace-census
+2026-12-29T08:10:55.8076067Z   path: evidence/
+2026-12-29T08:10:55.8076194Z   retention-days: 3
+2026-12-29T08:10:55.8076327Z   if-no-files-found: warn
+2026-12-29T08:10:55.8076472Z   compression-level: 6
+2026-12-29T08:10:55.8076609Z   overwrite: false
+2026-12-29T08:10:55.8076737Z   include-hidden-files: false
+2026-12-29T08:10:55.8076884Z ##[endgroup]
+2026-12-29T08:10:55.9268549Z (node:2035) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T08:10:55.9269272Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T08:10:55.9340433Z With the provided path, there will be 2 files uploaded
+2026-12-29T08:10:55.9341008Z Artifact name is valid!
+2026-12-29T08:10:55.9341233Z Root directory input is valid!
+2026-12-29T08:10:56.1851100Z Beginning upload of artifact content to blob storage
+2026-12-29T08:10:56.1980311Z (node:2035) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T08:10:56.3285167Z Uploaded bytes 2700
+2026-12-29T08:10:56.3673270Z Finished uploading artifact content to blob storage!
+2026-12-29T08:10:56.3673813Z SHA256 digest of uploaded artifact zip is 84209bd87aa4b9d246494958493eb93a77cd57e82403bf15de60dc422754aa4d
+2026-12-29T08:10:56.3674821Z Finalizing artifact upload
+2026-12-29T08:10:56.7149303Z Artifact mis7-pace-census.zip successfully finalized. Artifact ID 18126482417
+2026-12-29T08:10:56.7149981Z Artifact mis7-pace-census has been successfully uploaded! Final size is 2700 bytes. Artifact ID is 18126482417
+2026-12-29T08:10:56.7150693Z Artifact download URL: https://github.com/abdullahte100/RAD03-MIS7-recheck/actions/runs/52479055781/artifacts/18126482417
+2026-12-29T08:10:56.7290931Z Cleaning up orphan processes
+2026-12-29T08:10:56.7622246Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
