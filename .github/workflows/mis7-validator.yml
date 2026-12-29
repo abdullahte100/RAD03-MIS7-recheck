@@ -1,0 +1,32 @@
+name: MIS7 validator source intake
+on:
+  push:
+    paths:
+      - '.github/workflows/mis7-validator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch original sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          git clone --depth 1 https://github.com/KarlsruheMIS/pace-2019.git pace
+          git clone --depth 1 https://github.com/KarlsruheMIS/KaMIS.git kamis
+          git -C pace rev-parse HEAD | tee evidence/pace-commit.txt
+          git -C pace rev-parse HEAD^{tree} | tee evidence/pace-tree.txt
+          git -C kamis rev-parse HEAD | tee evidence/kamis-commit.txt
+          cat pace/README.md | tee evidence/pace-readme.txt
+          cat kamis/README.md | tee evidence/kamis-readme.txt
+      - name: Save intake evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mis7-source-intake
+          path: evidence/
+          retention-days: 3
